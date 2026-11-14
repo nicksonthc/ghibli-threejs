@@ -100,6 +100,11 @@ state object). Proven on three.js r186 with a book resting on a sleeping charact
 - Emissive pages are required: in the shade under a lifted book, a plain `map` is unreadable.
 - Pure-white paper albedo blooms; keep paper cream (`#f6ecd4 → #ecdcb8`) and bloom threshold above it.
 - Word wrap on spaces alone never breaks Chinese text.
+- A CJK face listed behind the Latin one in the canvas font (`Caveat, "Ma Shan Zheng", cursive`) downloads for
+  English readers too, ~200 KB a visit: text drawn before the Latin face lands falls through to it,
+  `document.fonts.load(font)` without text loads every family in the stack, and Google slices a CJK font so most
+  slices carry ASCII as well. Build the font string per language (the CJK family only when that language is on)
+  and load it for the characters actually painted: `document.fonts.load('16px "Ma Shan Zheng"', sample)`.
 - Vercel with a `public/` folder and no framework serves `public/` as the root: a root `index.html` needs
   `vercel.json` `"outputDirectory": "."`; CLI deploys need `.vercelignore` alongside `.gitignore`.
 

@@ -69,11 +69,15 @@ music volume over 1.5 s on start, to 0 over 0.8 s on stop, then `ctx.suspend()`.
 - Browsers only allow sound after a gesture. The music button opens "armed"; the first `pointerdown` / `keydown` /
   `touchstart` anywhere (capture phase, one-shot listeners) starts it. A loading gate's "tap to enter" doubles as
   that gesture (see threejs-cinematic-loading-screen). `?silent` never arms it.
-- File fallback: `new Audio(SONG_URL)` with `loop` and `preload:'auto'` starts buffering immediately; route it with
-  `ctx.createMediaElementSource(song).connect(master)` so the same fades and toggle apply.
+- File fallback: `new Audio(SONG_URL)` with `loop` and `preload:'none'`, so a multi-megabyte song doesn't race the
+  models down a phone's connection. Call `music.buffer()` (sets `preload = 'auto'` and `load()`, once) when the scene
+  is ready and the gate says "tap to enter"; the song is then buffered by the tap, and `play()` loads it anyway.
+  Route it with `ctx.createMediaElementSource(song).connect(master)` so the same fades and toggle apply.
 
 ## Pitfalls
 
+- `preload:'auto'` on the song file starts a download (4.7 MB here) at page load, in competition with the scene's
+  own assets. Keep `preload:'none'` until the scene is ready.
 - Creating the `AudioContext` before a gesture leaves it `suspended`; always `ctx.resume()` inside the gesture.
 - `exponentialRampToValueAtTime` can't reach 0 — ramp to ~.0005–.0008, and stop oscillators after the release.
 - Stop every oscillator (`o.stop(t + dur + 1.3)`), or thousands of silent nodes pile up over a long session.

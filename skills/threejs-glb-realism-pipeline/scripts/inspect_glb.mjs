@@ -3,11 +3,16 @@
 // Usage: node inspect_glb.mjs model.glb
 import { NodeIO, getBounds } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import draco3d from 'draco3dgltf';
+import { MeshoptDecoder } from 'meshoptimizer';
 
 const file = process.argv[2];
 if (!file) { console.error('Usage: node inspect_glb.mjs model.glb'); process.exit(1); }
 
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+// Web-ready GLBs are usually Draco- or meshopt-compressed; without the decoders io.read() throws on them.
+await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
+  .registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule(), 'meshopt.decoder': MeshoptDecoder });
 const doc = await io.read(file);
 const root = doc.getRoot();
 const scene = root.getDefaultScene() || root.listScenes()[0];

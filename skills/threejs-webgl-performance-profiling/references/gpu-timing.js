@@ -20,7 +20,7 @@ export function timePasses(renderer, passes, runs = 12){
 // timePasses(renderer, {
 //   shadow:     () => { renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(refractRT); renderer.render(emptyScene, camera) },
 //   refraction: () => { water.visible = false; camera.layers.set(0); renderer.setRenderTarget(refractRT); renderer.render(scene, camera); camera.layers.enable(1); water.visible = true },
-//   reflection: () => { renderer.clippingPlanes = waterClip; renderer.setRenderTarget(reflectRT); renderer.render(scene, mirrorCam); renderer.clippingPlanes = [] },
+//   reflection: () => { obliqueNear(mirrorCam, waterPlane); renderer.setRenderTarget(reflectRT); renderer.render(scene, mirrorCam) },   // near plane = water plane; renderer.clippingPlanes would double every program
 //   composer:   () => composer.render(),
 // })
 

@@ -19,11 +19,14 @@ export const POST = {
 export const aoHidden = []   // hidden from AO (and from any depth/refraction pre-pass)
 export const aoOnly = []     // hidden from AO only (e.g. stars: the water's mirror camera must still see them)
 
-export function buildComposer(renderer, scene, camera, GRADE_FRAG){
+// tier = { ao, smaa, px, dpr }: e.g. strong { ao:true, smaa:true, px:4200000, dpr:2 }, mid { …, px:1400000, dpr:1.25 },
+// weak { ao:false, smaa:false, px:780000, dpr:1 }. The weak tier drops GTAO and SMAA and keeps bloom + grade.
+export function buildComposer(renderer, scene, camera, GRADE_FRAG, tier = { ao:true, smaa:true, px:4200000, dpr:2 }){
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type:THREE.HalfFloatType }))
   composer.addPass(new RenderPass(scene, camera))
 
   const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight)
+  gtao.enabled = tier.ao
   gtao.blendIntensity = .85
   gtao.updateGtaoMaterial({ radius:.35, distanceExponent:1.2, thickness:1.2, scale:1, samples:8 })
   gtao.updatePdMaterial({ samples:8, rings:2, radius:6 })
@@ -52,15 +55,17 @@ export function buildComposer(renderer, scene, camera, GRADE_FRAG){
   // (an optional underwater ShaderPass goes here, enabled only below the surface)
   composer.addPass(grade)
   composer.addPass(new OutputPass())
-  composer.addPass(new SMAAPass())   // AFTER tone mapping: on HDR input SMAA prints dark specks on bright highlights
+  const smaa = new SMAAPass(); smaa.enabled = tier.smaa
+  composer.addPass(smaa)             // AFTER tone mapping: on HDR input SMAA prints dark specks on bright highlights
 
   const resize = () => {
-    const w = innerWidth, h = innerHeight, pr = renderer.getPixelRatio()
-    renderer.setSize(w, h); composer.setPixelRatio(pr); composer.setSize(w, h)
+    const w = innerWidth, h = innerHeight
+    const pr = Math.min(devicePixelRatio, tier.dpr, Math.sqrt(tier.px/(w*h)))   // cap the pixel COUNT: DPR alone can't bound a 4K monitor
+    renderer.setPixelRatio(pr); renderer.setSize(w, h); composer.setPixelRatio(pr); composer.setSize(w, h)
     camera.aspect = w/h; camera.updateProjectionMatrix()
   }
   addEventListener('resize', resize); resize()
-  return { composer, gtao, bloom, grade }
+  return { composer, gtao, bloom, grade, smaa }
 }
 
 // Tone white albedos down so they don't bloom into blobs (day ×.6; a night pass may go to ×.4):

@@ -48,15 +48,26 @@ three's shadowed sun lighting and fog, and the final colour is composed yourself
 ### 1. Render passes (per frame, before the composer)
 1. **Refraction pre-pass.** Hide the water; render the scene into a `HalfFloatType` target with a
    `DepthTexture` (`UnsignedIntType`). Keep above-water-only foliage on layer 1 and render this
-   pass with `camera.layers.set(0)`, then re-enable layer 1.
+   pass with `camera.layers.set(0)`, then restore the saved `camera.layers.mask` (not
+   `layers.enable(1)`, which drops any other layer the camera had).
 2. **Planar reflection.** Mirror the camera through the plane (Reflector.js construction), render
-   at **half resolution** with `renderer.clippingPlanes = [plane]` keeping only what's above
-   (`Plane((0,1,0), 0.015)`), then build the projective texture matrix
-   `bias(0.5) × mirrorCam.projection × mirrorCam.matrixWorldInverse`.
+   at **half resolution**, and build the projective texture matrix
+   `bias(0.5) × mirrorCam.projection × mirrorCam.matrixWorldInverse`. Keep only what's above the
+   surface (`Plane((0,1,0), 0.015)`) by making that plane the mirror camera's **near plane**
+   (Lengyel's oblique projection, as three's `Reflector` does) — not with
+   `renderer.clippingPlanes`, which compiles a second variant of every shader in the scene (see
+   Pitfalls). Build the texture matrix from the plain projection first, then skew it: rows x, y
+   and w don't change. Copy the main camera's projection into the mirror camera every frame, so
+   the skew never accumulates.
 3. **Main pass** via the composer, water visible.
 4. Share one shadow render: `renderer.shadowMap.autoUpdate = false`, `needsUpdate = true` once per frame.
 
-See `references/water-passes.js` (render loop + mirror camera + slope-map generator).
+The reflection draws the whole scene a second time. Put the densest ground cover (grass, foreground
+flowers) on a layer of its own that the main camera and the sun's shadow camera enable, and
+disable it on the mirror camera below the top quality tier: half-resolution blades at the bank
+edge are not worth the cost of the whole meadow again.
+
+See `references/water-passes.js` (render loop + mirror camera + oblique near plane + slope-map generator).
 
 ### 2. Water fragment (at `#include <opaque_fragment>`)
 - **Thickness:** linearise scene depth vs. surface depth: `linZ(d) = 2nf / (f+n − (2d−1)(f−n))`.
@@ -129,7 +140,16 @@ pebble catches light. See `references/riverbed-pebbles.glsl`.
 - In `onBeforeCompile`, inject helper GLSL *before* any code that calls it.
 - `readPixels(RGBA, UNSIGNED_BYTE)` on a HalfFloat target is `INVALID_OPERATION` — time passes on
   the default framebuffer (see `threejs-webgl-performance-profiling`).
-- Once the water displaces (waves), the plane needs real vertices (~55 cm cells) — a 1×1 plane can't move.
+- Once the water displaces (waves), the plane needs real vertices (~58 cm cells) — a 1×1 plane can't
+  move. A low quality tier got away with 79 cm cells: 2.4 samples across the shortest (1.9 m) wave
+  train, whose light comes from the analytic slope anyway.
+- `renderer.clippingPlanes` for the reflection pass doubles the shader programs (~540 instead of
+  ~270 here): every material compiles a clipping variant, which costs seconds of compile on
+  Windows and phones. The oblique near plane needs one variant and no per-pixel work; A/B'd against
+  the clipping plane it gave the same image, bar sub-pixel depth ties in foliage.
+- The oblique near plane needs the mirror camera behind the cut: clamp the view-space plane
+  constant to ≤ −0.02, so a lens skimming the surface moves the cut a centimetre or two instead of
+  breaking the projection.
 - Transparent sheets (foam, mist) near the water must be hidden from the AO pass or they print dark.
 
 ## Verify
@@ -138,6 +158,8 @@ pebble catches light. See `references/riverbed-pebbles.glsl`.
 - Close up: fish stay vividly coloured; no leak of above-water objects into the refraction.
 - Look for black specks on caustic stones (Inf) and hard edges at the bank.
 - Measure refraction, reflection and main pass cost separately.
+- Count `renderer.info.programs.length` after the first frames: it must not double when the
+  reflection pass is switched on.
 
 ## Related skills
 `threejs-webgl-underwater-effect` · `threejs-boat-buoyancy-steering` · `threejs-webgl-wake-simulation`

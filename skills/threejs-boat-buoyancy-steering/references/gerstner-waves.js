@@ -45,5 +45,6 @@ export function waveHeight(x, z, t) {
 //   .replace('#include <begin_vertex>', `#include <begin_vertex>
 //      transformed += waveDisp((modelMatrix*vec4(transformed, 1.)).xz, uTime);`)
 // Fragment: include GLSL_WAVES minus waveDisp (regex it out) and do `sl += waveSlope(vWPos.xz, uTime) * 1.3;`
-// Water mesh: PlaneGeometry(190, 190, 330, 330).rotateX(-PI/2) following the camera, snapped to its cell:
-//   const s = 190/330; water.position.set(Math.round(cam.x/s)*s, 0, Math.round(cam.z/s)*s)
+// Water mesh: PlaneGeometry(190, 190, SEG, SEG).rotateX(-PI/2) following the camera, snapped to its cell
+// (SEG = 330, ~58 cm cells; 240 on a low quality tier, 79 cm: still 2.4 samples across the 1.9 m train):
+//   const s = 190/SEG; water.position.set(Math.round(cam.x/s)*s, 0, Math.round(cam.z/s)*s)

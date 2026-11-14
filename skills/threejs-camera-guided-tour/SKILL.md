@@ -25,7 +25,8 @@ Stack: three.js `WebGLRenderer` + `OrbitControls`, an existing sun/day-cycle fun
 > - **Entry/exit:** a "▶ Tour" HUD button. `?tour` does **not** skip the loading gate: it changes "tap to enter"
 >   into "tap to start the tour", so that tap is the gesture that lets the music start. `?tour&silent` keeps the
 >   music off for capture. The visitor leaves any time via the controls' `start` event, `wheel`, or Esc; the camera
->   stays put and the controls take over.
+>   stays put and the controls take over. While it plays, a `touring` class on `<body>` hides the HUD and slides
+>   in two soft letterbox bars (CSS only).
 > - **Sequence** (every move eased, no hard cuts): `{{beats, e.g. 1 wide establishing orbit · 2 look up at the sun
 >   through backlit leaves · 3 glide down through the water surface · 4 slow glide under the surface while 2–3
 >   fish cross the frame, then rise · 5 core views · 6 pull back while day turns to night, tilt up to the moon ·
@@ -89,6 +90,14 @@ Tracks are piecewise with `smoothstep` between samples.
 ### Portrait phones
 - Widen the lens instead of pulling back: `vfov = 2·atan(tan(25°)/aspect)`, capped at ~80°. Pulling back from a
   target high in the sky pushed the camera into the canopy and under the water. Restore fov on exit.
+
+### Film frame (CSS only)
+- `tour.start` / `tour.stop` already toggle `body.touring` (it hides the HUD); hang a letterbox on the same class,
+  with no script: two `position:fixed; pointer-events:none` pseudo-elements, 8.5vh tall (6vh under
+  `max-aspect-ratio:3/4`), each a gradient from near-black (`#05090c` to 55 %) to transparent, parked at
+  `translateY(∓101%)` and brought to `transform:none` under `body.touring` over a 1.6 s transition.
+- The bars only overlay the canvas (soft inner edges, no resize, no change to the camera). Keep them under the
+  caption's z-index and sit the caption just above the lower bar (`bottom:13vh`).
 
 ### Ending
 - On completion, optionally hand off to an auto-play of the hero interaction (e.g. the book reads itself with a

@@ -47,6 +47,9 @@ Vignette `smoothstep(1.05, .3, length((uv-.5)*vec2(1.15,1.)))`, strength .28. Ex
 ### GTAO exclusions
 Wrap `gtao.render`: hide everything in an `aoHidden` list (god-ray cylinders, dust motes, clouds, mist billboards, waterfall sheets, foam, paddy water, petals, hover rings) and an `aoOnly` list (stars — hidden from AO but still visible to the water's mirror camera), optionally render AO with `camera.layers.set(0)` so fine foliage on layer 1 is skipped (it already gets dappled sun shadows; this avoids cutout halos and millions of duplicate triangles), then restore.
 
+### Resolution and weak GPUs
+Every pass runs at the composer's pixel ratio, so cap the **pixel count**, not just the DPR (a 4K monitor at DPR 1 is still 8.3 M pixels): `pr = min(devicePixelRatio, dprCap, sqrt(budget / (w·h)))`, then `renderer.setPixelRatio(pr)` and `composer.setPixelRatio(pr)` on every resize. Budgets that worked, picked once at start-up from the GPU string, core count and memory: strong GPU 4.2 M px / DPR ≤ 2 (raised from 2.3 M / 1.5 for sharpness), mid 1.4 M / ≤ 1.25, weak (phones, old integrated) 0.78 M / ≤ 1. On a strong desktop never let an adaptive resolution scale take the ratio below `min(1, pr)` — one rendered pixel per CSS pixel. On the weak tier switch **GTAO and SMAA off** (`pass.enabled = false`) and keep bloom, grade and OutputPass. The renderer itself runs `antialias: false`; SMAA is the only AA.
+
 ## Pitfalls
 
 - **Bloom threshold is linear HDR**, compared *before* OutputPass/ACES: "0.85 on screen" is ≈ **1.05 linear**. At 0.85 linear, sunlit grass tips sparkle.

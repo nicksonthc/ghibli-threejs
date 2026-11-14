@@ -56,7 +56,8 @@ Stack: three.js `WebGLRenderer` (vanilla or R3F), `MeshStandardMaterial` patched
   every side. `aCell` = `(col, rows−1−row)`; in the vertex shader after `<uv_vertex>`:
   `vMapUv = (uv + aCell)/vec2(COLS, ROWS); vEmissiveMapUv = vMapUv;`.
 - Canvas cell 320×384: a radial washi gradient warm where the candle sits, a few long fibres, the
-  text in a handwriting web font (wait for `document.fonts.load(font)` then redraw).
+  text in a handwriting web font (wait for `document.fonts.load(font)` then redraw). Build the canvas font
+  stack per language: list a CJK web font behind the Latin hand only when the text needs it.
 - Emissive gain ~**1.35** × warm orange (`0xffa94d`): just over night's bloom threshold, so it
   glows without flattening the text. Per-lantern flicker from `instanceMatrix[3].xz` as a seed.
 - Optional washi crinkle: unsmoothed value noise as a tiny bump (`.0016` m) and as emissive
@@ -107,7 +108,8 @@ Parent a pivot to the hull at the pole tip and each frame set
 Paper is a lathe with a 1024×512 canvas texture (washi gradient, rib lines, vermilion end bands and a
 word brushed vertically in a brush font) as both `map` and `emissiveMap`, so the ink reads dark on the
 lit paper. Put the word's copies on the lathe's diagonals (u = .125, .375, .625, .875), since u = 0 faces +Z
-and .25 faces +X, and repaint once the font has loaded. Move the shared, pre-created point light to just under the paper each
+and .25 faces +X. Paint first with a system fallback font, and load the brush web font only once the scene is
+ready, then repaint. Move the shared, pre-created point light to just under the paper each
 frame. Code: [`references/boat-lantern-pendulum.js`](references/boat-lantern-pendulum.js).
 
 ## Pitfalls
@@ -122,6 +124,11 @@ frame. Code: [`references/boat-lantern-pendulum.js`](references/boat-lantern-pen
 - **A word on a lathe lantern:** a narrow canvas (64 px round the whole circumference) leaves no room for
   letters, and four copies on the axes look split in two from the usual 3/4 view. Use a wide canvas and
   put the copies on the diagonals.
+- **Canvas web fonts jump the download queue:** a brush font requested at build time (two slices, ~170 KB) loads
+  ahead of the models for a lantern still behind the loading screen. Defer its `document.fonts.load()` until the
+  scene is ready. A CJK web font listed as a fallback in every canvas font string cost ~200 KB per visit even for
+  Latin text: text drawn before the first font lands falls through to it, `fonts.load()` loads every family in
+  the stack, and the sliced CJK font carries ASCII in most slices.
 - **Lantern emissive too high** flattens the handwriting into a white card; too low and it
   doesn't bloom. Stay just over the night bloom threshold.
 - **Additive sprites that were fine by day bloom at night.** Keep firefly peaks modest and put

@@ -22,7 +22,7 @@ realism/
 
 `SKILL_DIR` below means the directory this SKILL.md lives in.
 
-**One-time setup** (skip if `SKILL_DIR/scripts/node_modules` exists):
+**One-time setup** (skip if `SKILL_DIR/scripts/node_modules` exists and contains `draco3dgltf`):
 ```bash
 cd SKILL_DIR/scripts && npm install && npx playwright install chromium
 ```
@@ -35,6 +35,8 @@ Blender 4.x must be on PATH as `blender`. The viewer loads three.js r170 from cd
 node SKILL_DIR/scripts/inspect_glb.mjs path/to/model.glb
 ```
 (For a `.blend` file, skip to step 2, which accepts `.blend` directly, then inspect its output.)
+
+A model that already ships for the web with Draco geometry and WebP textures works as input: the inspector registers the Draco and meshopt decoders (so it also reads step 3's output), Blender's glTF importer reads Draco and WebP (checked on Blender 5.2), and the viewer loads both. A script that reads a GLB's accessors by hand will not.
 
 Read the report for: bounding size in meters (a warehouse should be tens of meters, a pallet ~1.2 m; anything wildly off means a scale fix), meshes without UVs, materials without textures, and triangle count. Write down the problems before changing anything.
 

@@ -42,7 +42,7 @@
   #bar i::after { content:''; position:absolute; right:-3px; top:-3px; width:8px; height:8px; border-radius:50%; background:#fff6e0; box-shadow:0 0 14px 4px rgba(255,220,160,.8); }
   #loadCap { position:absolute; left:50%; bottom:calc(15vh + 18px); transform:translateX(-50%); white-space:nowrap; font:500 12px/1 ui-rounded, system-ui; letter-spacing:.22em; text-transform:uppercase; color:#ffe6bf; opacity:.8; transition:opacity .4s; }
   #loadCap.swap { opacity:0; }
-  #loading .enter { position:absolute; left:50%; bottom:15vh; transform:translate(-50%, 8px); font:600 clamp(20px, 3vmin, 26px)/1 Caveat, cursive; color:#fff7e6; opacity:0; pointer-events:none;
+  #loading .enter { position:absolute; left:50%; bottom:15vh; transform:translate(-50%, 8px); text-align:center; width:max-content; max-width:88vw; font:600 clamp(20px, 3vmin, 26px)/1 Caveat, cursive; color:#fff7e6; opacity:0; pointer-events:none;
     text-shadow:0 0 18px rgba(255,214,150,.7); transition:opacity .8s .4s, transform .8s .4s; }
   #loading .enter small { display:block; margin-top:10px; font:500 11px/1 ui-rounded, system-ui; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
   #loading.ready #bar, #loading.ready #loadCap { opacity:0; transition:opacity .5s; }

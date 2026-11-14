@@ -50,8 +50,10 @@ River values that worked (a river isn't an ocean): four trains, 9.0/5.3/3.1/1.9 
 plus 2 cm of tide** reads as alive without flooding the deck or lifting lily pads over the banks.
 Expose a global amplitude in the Tune panel (both sides read it).
 
-- The water needs real vertices once it displaces: 1×1 → ~200×309 (about 55 cm cells). A
-  camera-following grid snapped to its own cell size keeps world-anchored waves from swimming.
+- The water needs real vertices once it displaces: 1×1 → a 190 m grid of 330×330 (about 58 cm
+  cells). A camera-following grid snapped to its own cell size keeps world-anchored waves from
+  swimming. Make the segment count a quality-tier knob: 240 (79 cm cells) held up on a low tier —
+  still 2.4 samples across the shortest 1.9 m train, whose light comes from the analytic slope.
 - Add `waveSlope × 1.3` to the ripple normal, or the light won't follow the swell.
 - The camera's underwater test and its "off the waterline" guard compare against
   `waveHeight(x, z)`, not `y = 0`.

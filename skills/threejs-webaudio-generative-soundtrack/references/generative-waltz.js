@@ -6,7 +6,8 @@ const MUSIC_VOLUME = .5
 
 export const music = (() => {
   let ctx = null, master = null, bus, wet, timer = null, nextT = 0, step = 0, on = false
-  const song = SONG_URL ? Object.assign(new Audio(SONG_URL), { loop:true, preload:'auto' }) : null
+  // preload 'none': a large file waits for buffer() (call it when the scene is ready) instead of racing the models
+  const song = SONG_URL ? Object.assign(new Audio(SONG_URL), { loop:true, preload:'none' }) : null
   const BPM = 76, BEAT = 60/BPM
   const mtof = m => 440*Math.pow(2, (m - 69)/12)
   // 16 bars of 3/4 in F major — [midi, beats], each bar sums to 3
@@ -90,7 +91,9 @@ export const music = (() => {
     clearInterval(timer); on = false; master.gain.linearRampToValueAtTime(0, ctx.currentTime + .8)
     setTimeout(() => { if (on) return; song && song.pause(); ctx.suspend() }, 900)
   }
-  return { start, stop, toggle(){ on ? stop() : start(); return on }, get on(){ return on } }
+  // start buffering the file (once): call when the loading gate says "tap to enter". play() loads it anyway
+  function buffer(){ if (song && song.preload !== 'auto' && song.paused && song.readyState === 0){ song.preload = 'auto'; song.load() } }
+  return { start, stop, buffer, toggle(){ on ? stop() : start(); return on }, get on(){ return on } }
 })()
 
 // Arm on the first gesture anywhere (capture phase, one-shot). ?silent never arms.

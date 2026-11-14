@@ -68,12 +68,17 @@ distance upstream/downstream → cliffs → island mound → **terraces** → **
   side** before `computeVertexNormals`, then drop those rows → seams have matching normals.
 - Build the home reach at load; stream the rest nearest-first, **2 chunks per frame**; draw
   only within `TER_DRAW` (200 m) of the camera.
+- Start streaming behind the loading screen: until the scene is built and its shaders are
+  compiled, the frame loop renders nothing and only runs the terrain step, so chunks are
+  built in the time the downloads leave idle.
 - If the terrain material depends only on world position, the old single mesh can be
   swapped out invisibly.
 
 ### 4. Water that follows the camera
 - One grid (e.g. 190 m, 330 segments ≈ 58 cm cells) that travels with the camera, snapped to
-  its own cell: `pos = round(cam/s)·s`, so world-anchored waves never swim.
+  its own cell: `pos = round(cam/s)·s`, so world-anchored waves never swim. A low quality tier
+  takes 240 segments (79 cm cells): still 2.4 samples across the shortest 1.9 m wave train,
+  whose light comes from the analytic slope.
 - `frustumCulled = false`. In the fragment shader: `if (outsideWorld(vWPos.xz)) discard;`
   so no water sheet shows past the ends of the land.
 - Write your own smoothstep in GLSL (`rsm`): GLSL's `smoothstep` is undefined for reversed

@@ -28,6 +28,8 @@ Stack: three.js `WebGLRenderer` (r186), vanilla or R3F; `InstancedMesh` per (geo
 - Rank tall-tree candidates by distance to the stage **before** taking the N nearest, or the cap fills with far trees and near blobs survive.
 - Background foliage blobs: `mergeVertices` the icosphere before jittering (else faceted), darker underside by object-space y, leaf-fleck noise, no shadows. Grass density falls off radially (`exp(-(d/11)²)`), no box boundary; flowers inside noise-edged ellipses.
 - Keep above-water-only foliage on layer 1 so refraction pre-passes skip it — and enable layer 1 on the shadow camera or it stops casting.
+- Give meadow grass and the foreground flowers a layer of their own (e.g. 2), enabled on the main and shadow cameras. They are ~70 % of the triangles, and a planar water reflection draws them a second time for a fringe of half-resolution blades at the bank edge: below the top quality tier, disable that layer on the mirror camera.
+- Thinning for weak GPUs: grass count ×.55 still reads as a meadow; the flower carpet reads thin below ~×.85.
 
 ### Crafted trees (Blender GLB, instanced 20–40×)
 - Per-species brief to the modelling agent: metres, Z up, trunk base on origin, viewer side −Y, material names exactly `Bark / Moss / Leaves light / Leaves dark (/ Blossom)`, a triangle and MB budget, ≥3 preview iterations. Every first pass came back too sparse.

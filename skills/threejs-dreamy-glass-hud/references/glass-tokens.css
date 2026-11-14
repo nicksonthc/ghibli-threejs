@@ -1,0 +1,92 @@
+/* One glass for the whole HUD: pearl by day, deep indigo by night. Registered properties can be transitioned,
+   so body animates the tokens and every element that reads them crosses over together.
+   Adapt: ids (#toggles = dock, #pop = popover, #whisper, #bars), the handwriting font, the body state classes. */
+@property --glass     { syntax:'<color>'; inherits:true; initial-value:rgba(255,250,240,.52); }
+@property --glass-hi  { syntax:'<color>'; inherits:true; initial-value:rgba(255,251,243,.86); }
+@property --edge      { syntax:'<color>'; inherits:true; initial-value:rgba(255,255,255,.6); }
+@property --text      { syntax:'<color>'; inherits:true; initial-value:#22302a; }
+@property --text-soft { syntax:'<color>'; inherits:true; initial-value:rgba(34,48,42,.6); }
+@property --gold      { syntax:'<color>'; inherits:true; initial-value:#c8743a; }
+@property --glow      { syntax:'<color>'; inherits:true; initial-value:rgba(255,206,140,.6); }
+@property --shade     { syntax:'<color>'; inherits:true; initial-value:rgba(18,44,38,.24); }
+:root { --blur:blur(14px) saturate(1.35); --ease:cubic-bezier(.2,.7,.2,1);
+  --lift:0 10px 34px var(--shade), inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--edge);
+  --hand:Caveat, cursive; --round:ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+body { transition:--glass 1.8s, --glass-hi 1.8s, --edge 1.8s, --text 1.8s, --text-soft 1.8s, --gold 1.8s, --glow 1.8s, --shade 1.8s; }
+body.night { --glass:rgba(14,24,52,.46); --glass-hi:rgba(20,32,66,.84); --edge:rgba(176,204,255,.26); --text:#f4ecd8;
+  --text-soft:rgba(244,236,216,.62); --gold:#ffd28a; --glow:rgba(255,206,130,.5); --shade:rgba(2,6,22,.5); }
+button:focus-visible, a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+
+/* ── dock: <div id="toggles"><button id="musicBtn" data-label="Music" aria-label="Music"><svg viewBox="0 0 24 24">…</svg><i></i></button><hr>…</div> ── */
+#toggles { position:relative; display:flex; align-items:center; gap:1px; padding:5px; border-radius:999px; color:var(--text);
+  background:var(--glass); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); box-shadow:var(--lift); opacity:.86; transition:opacity .5s, background .5s; }
+#toggles:hover, #toggles:focus-within { opacity:1; background:var(--glass-hi); }
+#toggles hr { width:1px; height:16px; margin:0 4px; border:0; background:currentColor; opacity:.16; }
+/* the child combinator matters: a popover inside the dock has buttons of its own */
+#toggles > button { position:relative; width:36px; height:36px; padding:0; display:grid; place-items:center; border:0; border-radius:50%;
+  background:transparent; color:inherit; cursor:pointer; transition:background .3s, color .3s, transform .3s var(--ease); }
+#toggles > button svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; opacity:.8; pointer-events:none; transition:opacity .3s, filter .3s; }
+#toggles > button:hover { background:color-mix(in srgb, var(--text) 10%, transparent); transform:translateY(-1px); }
+#toggles > button:active { transform:scale(.92); }
+/* on: gold icon, a small light under it — no filled discs */
+#toggles > button.on { color:var(--gold); } #toggles > button.on svg { opacity:1; filter:drop-shadow(0 0 5px var(--glow)); }
+#toggles > button i { position:absolute; left:50%; bottom:3px; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--gold);
+  box-shadow:0 0 8px 2px var(--glow); opacity:0; transform:scale(.3); transition:opacity .35s, transform .35s var(--ease); }
+#toggles > button.on i { opacity:1; transform:none; }
+#toggles > button::before { content:attr(data-label); position:absolute; left:50%; bottom:calc(100% + 10px); transform:translate(-50%, 4px); white-space:nowrap; pointer-events:none;
+  font:600 10px/1 var(--round); letter-spacing:.16em; text-transform:uppercase; padding:6px 9px; border-radius:8px; background:rgba(22,32,36,.84); color:#fff7e6; opacity:0; transition:opacity .2s, transform .25s var(--ease); }
+#toggles > button:hover::before, #toggles > button:focus-visible::before { opacity:1; transform:translate(-50%, 0); }
+#toggles > button:first-child::before { left:0; transform:translate(0, 4px); }          /* the first tooltip must not leave the screen */
+#toggles > button:first-child:hover::before { transform:none; }
+#toggles.popped > button::before { display:none; }
+@media (pointer:coarse){ #toggles > button { width:37px; height:38px; } #toggles hr { margin:0 2px; } #toggles > button::before { display:none; } }
+@media (max-width:380px){ #toggles hr { display:none; } }
+
+/* ── popover (inside the dock, anchored to it): <div id="pop" role="radiogroup"><h2>…</h2><button role="radio" data-q="auto"><span>Auto</span><small>adapts to this device</small></button>…<p>note</p></div> ── */
+#pop { position:absolute; left:0; bottom:calc(100% + 10px); width:min(250px, calc(100vw - 24px)); padding:8px; border-radius:18px; display:flex; flex-direction:column; gap:2px;
+  background:var(--glass-hi); -webkit-backdrop-filter:blur(22px) saturate(1.1); backdrop-filter:blur(22px) saturate(1.1); box-shadow:var(--lift); color:var(--text);
+  opacity:0; transform:translateY(8px) scale(.97); transform-origin:20% 100%; pointer-events:none; transition:opacity .3s, transform .35s var(--ease); }
+#pop.open { opacity:1; transform:none; pointer-events:auto; }
+#pop h2 { margin:4px 10px; font:600 10px/1 var(--round); letter-spacing:.2em; text-transform:uppercase; color:var(--text-soft); }
+#pop button { display:grid; grid-template-columns:18px 1fr; align-items:center; column-gap:8px; text-align:left; border:0; border-radius:12px; padding:8px 10px; background:transparent; color:inherit; cursor:pointer; font:600 13px/1.2 var(--round); }
+#pop button small { grid-column:2; font-weight:500; font-size:11px; color:var(--text-soft); }
+#pop button::before { content:''; grid-row:1 / span 2; width:8px; height:8px; margin:0 auto; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--text-soft); }
+#pop button[aria-checked="true"]::before { background:var(--gold); box-shadow:0 0 10px 2px var(--glow); }
+#pop button:hover { background:color-mix(in srgb, var(--text) 9%, transparent); }
+
+/* ── whisper: a handwritten line that arrives out of a blur ── */
+#whisper { position:fixed; left:50%; bottom:calc(11vh + env(safe-area-inset-bottom, 0px)); transform:translate(-50%, 10px); z-index:4; pointer-events:none; opacity:0; filter:blur(8px); letter-spacing:.12em;
+  width:max-content; max-width:88vw; text-align:center; text-wrap:balance; font:600 clamp(21px, 3.1vmin, 28px)/1.2 var(--hand); color:#fff7e6;
+  text-shadow:0 1px 3px rgba(40,28,10,.55), 0 0 18px rgba(255,214,150,.55), 0 2px 14px rgba(0,0,0,.45);
+  transition:opacity 1.1s, transform 1.1s var(--ease), filter 1.1s, letter-spacing 1.5s var(--ease); }
+#whisper.show { opacity:.96; transform:translate(-50%, 0); filter:none; letter-spacing:.03em; }
+body:has(#pop.open) #whisper, body.reading #whisper, body.touring #whisper { opacity:0; }
+
+/* ── arriving: only the delay differs, for the 3.2 s body.entering lasts ── */
+body.entering #quest { transition-delay:1.1s; } body.entering #lang { transition-delay:1.3s; } body.entering #hud { transition-delay:1.5s; } body.entering #sig { transition-delay:1.8s; }
+
+/* ── stillness ── */
+body.admire #hud, body.admire #quest, body.admire #lang, body.admire #sig, body.admire #heroes { opacity:0 !important; pointer-events:none !important; transition:opacity 2.6s ease !important; }
+body.admire canvas { cursor:none; }
+
+/* ── a mote of light under a tap ── */
+.spark { position:fixed; z-index:4; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; pointer-events:none;
+  box-shadow:0 0 0 1px rgba(255,244,220,.85), 0 0 14px 2px rgba(255,214,150,.55); animation:sparkRing .75s var(--ease) forwards; }
+.spark::after { content:''; position:absolute; left:4px; top:4px; width:2px; height:2px; border-radius:50%; background:#fff8e6; animation:sparkMotes .8s ease-out forwards; }
+@keyframes sparkRing { from { transform:scale(.3); opacity:1; } to { transform:scale(3.4); opacity:0; } }
+@keyframes sparkMotes { from { box-shadow:0 0 0 0 #fff8e6, 0 0 0 0 #ffe2b0, 0 0 0 0 #fff8e6, 0 0 0 0 #ffd9a0, 0 0 0 0 #fff8e6; opacity:1; }
+  to { box-shadow:7px -9px 0 0 #fff8e6, -8px -5px 0 0 #ffe2b0, 3px 9px 0 0 #fff8e6, -6px 7px 0 0 #ffd9a0, 10px 2px 0 0 #fff8e6; opacity:0; } }
+
+/* ── tour letterbox: <div id="bars" aria-hidden="true"></div> ── */
+#bars::before, #bars::after { content:''; position:fixed; left:0; right:0; height:8.5vh; z-index:3; pointer-events:none; transition:transform 1.6s var(--ease); }
+#bars::before { top:0; background:linear-gradient(180deg, #05090c 55%, rgba(5,9,12,0)); transform:translateY(-101%); }
+#bars::after { bottom:0; background:linear-gradient(0deg, #05090c 55%, rgba(5,9,12,0)); transform:translateY(101%); }
+body.touring #bars::before, body.touring #bars::after { transform:none; }
+@media (max-aspect-ratio:3/4){ #bars::before, #bars::after { height:6vh; } }
+
+/* ── lil-gui in the same glass ── */
+.lil-gui.root { --background-color:rgba(18,28,34,.66); --title-background-color:rgba(10,18,24,.5); --widget-color:rgba(255,247,230,.1); --hover-color:rgba(255,247,230,.18);
+  --number-color:#ffd28a; --string-color:#bfe6d8; --text-color:#f4ecd8; --font-family:ui-rounded, system-ui, sans-serif; --widget-border-radius:6px;
+  -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3); border-radius:14px; overflow:hidden; }
+
+@media (prefers-reduced-motion: reduce){ #whisper { filter:none !important; letter-spacing:.03em !important; } .spark { display:none; } body { transition:none; } }

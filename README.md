@@ -15,18 +15,22 @@
 
 Clips from the scene these skills came from. Click a preview to open the 720p video.
 
+[![The whole river in one minute: storm, underwater, the deck, the treehouse, the waterfall spring, the village bridge at night, the lake](media/preview/river-reel.gif)](media/river-reel.mp4)<br>
+**The whole river in one minute**: guided tour, open-world streaming, waterfall, rain, night (silent, 57 s)
+
 | | |
 |---|---|
 | [![Boat circling on the river](media/preview/boat-circle.gif)](media/boat-circle.mp4)<br>**Boat on the river**: water, buoyancy, wake | [![Day turning to night](media/preview/boat-day-night.gif)](media/boat-day-night.mp4)<br>**Day into night**: day cycle, night mode |
 | [![Diving underwater](media/preview/boat-underwater.gif)](media/boat-underwater.mp4)<br>**Below the surface**: underwater effect, koi | [![Floating lanterns at night](media/preview/night-lantern.gif)](media/night-lantern.mp4)<br>**Lanterns at night**: lanterns, fireflies, moonlit water |
 | [![A book that writes itself](media/preview/book-read.gif)](media/book-read.mp4)<br>**The self-writing book**: object interaction | [![Landing on Laputa and walking into the keep](media/preview/laputa-walk.gif)](media/laputa-walk.mp4)<br>**Laputa on foot**: floating island, first-person walk |
+| [![A frosted-glass HUD arriving, a quality popover, then night turning the glass indigo](media/preview/glass-hud.gif)](media/glass-hud.mp4)<br>**The glass HUD**: dreamy glass HUD, night-aware dock, whispers | [![Butterflies working a flower meadow by the river](media/preview/butterflies.gif)](media/butterflies.mp4)<br>**Butterflies over the meadow**: GPU butterflies, wildflowers |
 
 Agent skills for building a hand-painted, **Ghibli-style 3D world in three.js / WebGL**:
 realistic river water, toon-shaded foliage, painterly skies, a moonlit night, weather,
 swimming creatures, cinematic interaction, guided camera tours, and the headless-Blender →
 GLB asset pipeline behind them.
 
-Every skill was mined from one real project, a ~6,000-line single-file three.js scene
+Every skill was mined from one real project, a ~8,000-line single-file three.js scene
 (r186, WebGLRenderer + EffectComposer) built iteratively with Claude Code. Each one keeps
 the **numbers that worked** and the **pitfalls that each cost a full iteration**, so you
 don't have to rediscover them.
@@ -131,6 +135,7 @@ to my river") or use a skill's **paste-ready prompt** with its `{{slots}}` fille
 | [threejs-fish-school-boids](skills/threejs-fish-school-boids) | Koi: shader-painted varieties, vertex swimming with matching shadows, calm boids, bioluminescence | 锦鲤：着色器绘制的品种花纹、顶点着色器游动并同步阴影、平稳的群游算法、生物荧光 |
 | [threejs-shell-fur-rendering](skills/threejs-shell-fur-rendering) | Instanced shell fur grown on a GLB body, LOD by distance | 在 GLB 模型上生长的实例化壳层毛发，按距离做 LOD |
 | [threejs-skeletonless-character-animation](skills/threejs-skeletonless-character-animation) | Blinks, glances, head turns, a leaf in the wind — all in vertex shaders, no skeleton | 眨眼、瞥视、转头、风中的叶子——全部在顶点着色器中完成，无需骨骼 |
+| [threejs-gpu-butterflies](skills/threejs-gpu-butterflies) | Butterflies over a meadow as one instanced draw call flown in the vertex shader: home flowers, wandering loops, resting, procedural wings; no per-frame CPU work | 草甸上的蝴蝶：单次实例化绘制，飞行全在顶点着色器中完成——各有归巢的花、游荡的回环、停歇、程序化翅膀，无需每帧 CPU 运算 |
 
 ### Interaction, camera, UX
 | Skill | What it gives you | 中文说明 |
@@ -138,6 +143,7 @@ to my river") or use a skill's **paste-ready prompt** with its `{{slots}}` fille
 | [threejs-object-interaction](skills/threejs-object-interaction) | Hover ring, click-vs-drag, one-shot cinematic, a book that writes itself and flips real pages | 悬停光环、区分点击与拖拽、一镜到底的过场、会自己书写并真实翻页的书 |
 | [threejs-camera-guided-tour](skills/threejs-camera-guided-tour) | Hands-free camera journey on a time-parametrised Catmull-Rom path, day into night | 基于时间参数化 Catmull-Rom 路径的自动镜头导览，从白天到黑夜 |
 | [threejs-hud-objective-markers](skills/threejs-hud-objective-markers) | Game-style off-screen markers, fly-to arcs, minimal icon-dock HUD | 游戏式屏幕边缘目标标记、弧线飞行跳转、极简图标栏 HUD |
+| [threejs-dreamy-glass-hud](skills/threejs-dreamy-glass-hud) | One frosted-glass HUD that cross-fades from pearl to indigo with the scene's night, SVG icon dock, glass popover, handwritten first-visit hints, auto-hide when still, tap sparkles, tour letterbox | 梦幻玻璃 HUD：整套界面共用一种磨砂玻璃，随夜色由珍珠白渐变为靛蓝；SVG 图标栏、玻璃弹层、手写体新手提示、静止时自动隐去、点击光点、导览电影黑边 |
 | [threejs-first-person-bvh-walk](skills/threejs-first-person-bvh-walk) | Float a character onto a landmark and walk it in first person: WASD + pointer lock, touch stick, lift between floors, lamp-lit interiors, and a three-mesh-bvh capsule that never gets stuck, proven by a headless flood-fill + soak test | 让角色飘落到地标上并以第一人称行走：WASD + 指针锁定、触屏摇杆、楼层间悬浮升降、灯光照亮的室内，以及永不卡住的 three-mesh-bvh 胶囊体碰撞，经无头泛洪填充与长时漫游测试验证 |
 | [threejs-cinematic-loading-screen](skills/threejs-cinematic-loading-screen) | CSS dawn loading gate, captured still that fades into the live scene, shader warm-up | CSS 黎明风加载页、从实时场景截取的静帧淡入实景、着色器预热 |
 | [threejs-webaudio-generative-soundtrack](skills/threejs-webaudio-generative-soundtrack) | An original waltz synthesised live with Web Audio, plus river and birdsong ambience | 用 Web Audio 实时合成的原创圆舞曲，配河流与鸟鸣环境音 |

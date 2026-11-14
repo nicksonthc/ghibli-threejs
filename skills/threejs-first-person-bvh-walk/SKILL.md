@@ -95,8 +95,9 @@ Stair treads must be deeper than the radius, wall probes start above step height
 - **Actions:** key walk, run, idle and float procedurally as armature-space rotations converted to bone-local
   (`R⁻¹·Q·R`), and export them as NLA tracks.
 - **Size:** after `gltf-transform optimize` (Draco, WebP at 1024) the character with all four clips is about 0.7 MB.
-- **Runtime:** an `AnimationMixer` cross-fades on speed, with walk `timeScale = speed/1.35` so the feet don't skate.
-  Keep the toy as the load-failure fallback.
+- **Runtime:** an `AnimationMixer` plays every clip and cross-fades their weights on speed (`1 − exp(−7·dt)`; run
+  above 1.3× walk speed). Walk `timeScale = speed/1.35` (clamped .6–2.2) and run `speed/4.4` (.7–1.4), so the
+  feet don't skate. Keep the toy as the load-failure fallback.
 - **Pitfalls:**
   - Apply and remove MPFB's shape keys before export. Otherwise the body ships as about 5 MB of morph targets.
   - The high-poly eye's cornea shell has alpha 0. Use `alphaTest` .5, or the eye renders white.

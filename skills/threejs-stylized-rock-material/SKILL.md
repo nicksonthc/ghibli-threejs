@@ -51,6 +51,7 @@ Two constructions that worked:
 
 - Roughness **.16** on the wet band mirrors the sky as a white smear on the stone's foot; .32 glistens without it.
 - Grain frequency chosen at 1× instance scale turns into spots on 2.2× instances — pick frequencies at the largest scale.
+- Compressing the GLBs: Draco's default 8-bit colour quantisation bands the dark vertex colours — keep 12 bits (`gltf-transform draco --quantize-color 12`). Use Draco, not meshopt: meshopt's quantisation moves `position` into a normalised range under a node transform, and the grain reads object-space `vLocal`.
 - Blender previews lack the web shader: score rocks in the scene (previews underrated them by ~1 point).
 - Icosphere `detail = 1` moss reads as flat leaves; use 2. Clamp moss domes at Z ≥ 0 or grounding lifts the model.
 - Blender 5.x `primitive_ico_sphere_add(subdivisions=1)` is a bare 20-face icosahedron.

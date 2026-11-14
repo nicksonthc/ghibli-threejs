@@ -1,4 +1,4 @@
-// Water render passes: slope map, refraction/reflection targets, mirror camera, per-frame order.
+// Water render passes: slope map, refraction/reflection targets, mirror camera with an oblique near plane, per-frame order.
 // Adapt: `renderer`, `scene`, `camera`, `composer`, `water` (the mesh), `waterU` (its uniforms, see
 // water-material.glsl.js), `hash2(x, y)` (any deterministic 0..1 hash). Resize the targets in your
 // resize handler (reflection at half resolution) and set waterU.uRes / uNear / uFar to match.
@@ -38,6 +38,21 @@ export const reflectRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFlo
 export const mirrorCam = new THREE.PerspectiveCamera()
 mirrorCam.layers.enableAll()
 export const waterClip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.015)]   // keep only what is above the surface
+// mirrorCam.layers.disable(MEADOW_LAYER)   // below the top quality tier: grass + foreground flowers stay out of the mirror
+
+// ── The cut: the mirror camera's near plane becomes the water plane (Lengyel's oblique projection, as three's Reflector does).
+// renderer.clippingPlanes would compile a second variant of every shader in the scene; this needs one variant and no per-pixel cost.
+// The far plane tilts only outward, so everything inside the original frustum stays.
+const _ocp = new THREE.Plane(), _ocq = new THREE.Vector4(), _occ = new THREE.Vector4()
+export function obliqueNear(cam, worldPlane) {
+  _ocp.copy(worldPlane).applyMatrix4(cam.matrixWorldInverse)                 // the cut, in the mirror camera's view space
+  if (_ocp.constant > -.02) _ocp.constant = -.02                             // the camera must sit behind it (a lens skimming the surface)
+  _occ.set(_ocp.normal.x, _ocp.normal.y, _ocp.normal.z, _ocp.constant)
+  const e = cam.projectionMatrix.elements
+  _ocq.set((Math.sign(_occ.x) + e[8]) / e[0], (Math.sign(_occ.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14])
+  _occ.multiplyScalar(2 / _occ.dot(_ocq))
+  e[2] = _occ.x; e[6] = _occ.y; e[10] = _occ.z + 1; e[14] = _occ.w
+}
 
 // ── Mirror the camera through the plane y = 0 (the Reflector.js construction) ──
 const _m = { rot: new THREE.Matrix4(), look: new THREE.Vector3(), pos: new THREE.Vector3(), n: new THREE.Vector3(0, 1, 0) }
@@ -51,7 +66,7 @@ export function updateMirror(camera, waterU) {
   mirrorCam.lookAt(_m.look)
   mirrorCam.near = camera.near; mirrorCam.far = camera.far
   mirrorCam.updateMatrixWorld()
-  mirrorCam.projectionMatrix.copy(camera.projectionMatrix)
+  mirrorCam.projectionMatrix.copy(camera.projectionMatrix)      // fresh every frame: obliqueNear() skews it afterwards
   waterU.uReflMat.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1)
     .multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse)
 }
@@ -62,15 +77,15 @@ export function renderWater({ renderer, scene, camera, composer, water, waterU, 
   renderer.shadowMap.needsUpdate = true                        // with shadowMap.autoUpdate = false: one shadow render for all passes
   water.visible = false; aoHidden.forEach(o => o.visible = false)
   // 1) refraction: from above only layer 0 (above-water foliage lives on layer 1); from below the whole world above
+  const layers = camera.layers.mask
   if (!under) camera.layers.set(0)
   renderer.setRenderTarget(refractRT); renderer.render(scene, camera)
-  camera.layers.enable(1)
+  camera.layers.mask = layers
   // 2) planar reflection: above → banks and sky; below → the bed (total internal reflection)
-  updateMirror(camera, waterU)
+  updateMirror(camera, waterU)                                 // uReflMat comes from the plain projection: x, y and w are unchanged by the skew
   waterClip[0].normal.set(0, under ? -1 : 1, 0)
-  renderer.clippingPlanes = waterClip
+  obliqueNear(mirrorCam, waterClip[0])
   renderer.setRenderTarget(reflectRT); renderer.render(scene, mirrorCam)
-  renderer.clippingPlanes = []
   renderer.setRenderTarget(null)
   water.visible = true; aoHidden.forEach(o => o.visible = true)
   // 3) main pass

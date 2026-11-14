@@ -46,8 +46,9 @@ three.js `WebGLRenderer` + `EffectComposer` pipeline; works in R3F by doing the 
 
 ### 2. Passes when `under`
 - **Refraction pass** renders *all* layers (don't `layers.set(0)`), so the world above is available.
-- **Reflection pass** flips the clip-plane normal (`(0, −1, 0)`) to keep what's *below* the surface —
-  that's the total internal reflection image.
+- **Reflection pass** flips the cut plane's normal (`(0, −1, 0)`) to keep what's *below* the surface —
+  that's the total internal reflection image. The same flip works whether the cut is a clipping
+  plane or the mirror camera's oblique near plane (`threejs-webgl-realistic-water` §1).
 - **Main pass:** swap fog to deep teal (`FogExp2` ≈ 0.17), hide sky dome, stars, rain and
   above-water god rays; `scene.background = fog colour`; enable the underwater post pass.
 
@@ -85,10 +86,17 @@ e.g. `{ pos: [3.4, −0.42, 3.4], target: [1.2, 1.4, −0.8] }`.
 
 ### 6. Warm-up (kill the first-dive hitch)
 The one-second hitch at the first crossing is **shader compilation**, not render cost: the
-underwater pass, shafts, bubbles and the clipped mirror pass of bed and fish all compile on that
-frame. Make the render loop a named `frame()`; at the end of `build()` (before the loading screen
-lifts) jump to the underwater view and render one frame, then one from above. Measured with a
-`?nowarm` switch: first dive **163 ms cold → 10 ms warmed**.
+underwater pass, shafts, bubbles and (when the reflection is cut with `renderer.clippingPlanes`)
+the clipped mirror pass of bed and fish all compile on that frame. Make the render loop a named
+`frame()`; at the end of `build()` (before the loading screen lifts) jump to the underwater view
+and render one frame, then one from above. Measured with a `?nowarm` switch: first dive
+**163 ms cold → 10 ms warmed**.
+
+In a scene with hundreds of programs the warm-up frames themselves freeze the loading screen. Where
+`KHR_parallel_shader_compile` exists, call `renderer.compile()` first, in slices of the scene's
+children with a yield between them, and poll `program.isReady()`; `compile()` reaches invisible
+objects too (the hidden shafts and bubbles), so the warm-up frames are left with the post passes
+and shadow depth materials.
 
 ### 7. Over-under lens: half above, half below
 Treat the lens as a camera-facing plate `L = band / tan(fov/2)` metres tall (`band` ≈ 0.30 m: the camera
@@ -124,7 +132,7 @@ See `references/over-under-lens.js` (lens test, join shader, two-pass render, wi
 
 ## Pitfalls
 - Forgetting to render all layers in the refraction pass when under → the window shows no foliage.
-- Not flipping the clip plane → the TIR ring mirrors the sky instead of the bed.
+- Not flipping the cut plane → the TIR ring mirrors the sky instead of the bed.
 - Without the lens, the near plane slicing the surface at `|y| < 0.05` gives an ugly accidental split; nudge the
   camera off the band. With the lens, don't nudge where it can split, or the line jumps (§1, §7).
 - Over-under: rendering the "under" half without moving the camera below the surface shows the water's top face

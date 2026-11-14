@@ -1,27 +1,41 @@
 /* A quiet icon dock (bottom-left) with data-label tooltips, and a corner wordmark (bottom-right).
    HTML: <div id="hud"><div id="views" hidden></div>
-           <div id="toggles"><button id="musicBtn" data-label="Music" aria-label="Music">♪</button> …</div></div>
+           <div id="toggles"><button id="musicBtn" data-label="Music" aria-label="Music"><svg viewBox="0 0 24 24">…</svg><i></i></button><hr>…</div></div>
          <a id="sig" href="https://{{domain}}">{{name}}<span>.{{tld}}</span></a>
+   Colours are tokens (define them once; threejs-dreamy-glass-hud registers them so they can cross-fade at night):
+     --glass  rgba(255,250,240,.52)   --glass-hi rgba(255,251,243,.86)   --edge rgba(255,255,255,.6)   --text #22302a
+     --gold   #c8743a                 --glow rgba(255,206,140,.6)         --shade rgba(18,44,38,.24)
    Block comments only: "//" is not a CSS comment and silently drops the next rule. */
 #hud { position:fixed; left:16px; bottom:16px; z-index:5; display:flex; flex-direction:column;
   align-items:flex-start;               /* a flex column stretches children to the widest one: a lone dock needs this */
   transition:opacity .6s; }
 #views[hidden] { display:none; }       /* `hidden` loses to any author display rule, e.g. #views { display:flex } */
-#toggles { display:flex; gap:4px; padding:4px; border-radius:999px; background:rgba(252,248,236,.28); backdrop-filter:blur(8px);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); opacity:.6; transition:opacity .4s, background .4s; }
-#toggles:hover, #toggles:focus-within { opacity:1; background:rgba(252,248,236,.7); }
-#toggles button { position:relative; width:30px; height:30px; padding:0; display:grid; place-items:center; font:14px/1 ui-rounded, system-ui;
-  border:0; border-radius:50%; background:transparent; color:#1f2a24; cursor:pointer; transition:background .25s, color .25s; }
-#toggles button:hover { background:rgba(255,255,255,.75); }
-#toggles button.on { background:#c8743a; color:#fff; }
+#toggles { position:relative; display:flex; align-items:center; gap:1px; padding:5px; border-radius:999px; color:var(--text);
+  background:var(--glass); -webkit-backdrop-filter:blur(14px) saturate(1.35); backdrop-filter:blur(14px) saturate(1.35);
+  box-shadow:0 10px 34px var(--shade), inset 0 0 0 1px var(--edge); opacity:.86; transition:opacity .5s, background .5s; }
+#toggles:hover, #toggles:focus-within { opacity:1; background:var(--glass-hi); }
+#toggles hr { width:1px; height:16px; margin:0 4px; border:0; background:currentColor; opacity:.16; }   /* groups: sound | time and weather | tour | settings */
+/* the child combinator keeps these rules off any popover that lives inside the dock */
+#toggles > button { position:relative; width:36px; height:36px; padding:0; display:grid; place-items:center; border:0; border-radius:50%;
+  background:transparent; color:inherit; cursor:pointer; transition:background .3s, color .3s, transform .3s; }
+#toggles > button svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; opacity:.8; pointer-events:none; }
+#toggles > button:hover { background:color-mix(in srgb, var(--text) 10%, transparent); transform:translateY(-1px); }
+/* on: the icon takes the gold and a small light settles under it — no filled discs */
+#toggles > button.on { color:var(--gold); } #toggles > button.on svg { opacity:1; filter:drop-shadow(0 0 5px var(--glow)); }
+#toggles > button i { position:absolute; left:50%; bottom:3px; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--gold);
+  box-shadow:0 0 8px 2px var(--glow); opacity:0; transform:scale(.3); transition:opacity .35s, transform .35s; }
+#toggles > button.on i { opacity:1; transform:none; }
 /* the label rises as a tooltip */
-#toggles button::before { content:attr(data-label); position:absolute; left:50%; bottom:calc(100% + 8px); transform:translate(-50%, 4px);
-  white-space:nowrap; pointer-events:none; font:500 10px/1 ui-rounded, system-ui; letter-spacing:.14em; text-transform:uppercase;
-  padding:5px 8px; border-radius:6px; background:rgba(31,42,36,.82); color:#fff7e6; opacity:0; transition:opacity .2s, transform .2s; }
-#toggles button:hover::before, #toggles button:focus-visible::before { opacity:1; transform:translate(-50%, 0); }
+#toggles > button::before { content:attr(data-label); position:absolute; left:50%; bottom:calc(100% + 10px); transform:translate(-50%, 4px);
+  white-space:nowrap; pointer-events:none; font:600 10px/1 ui-rounded, system-ui; letter-spacing:.16em; text-transform:uppercase;
+  padding:6px 9px; border-radius:8px; background:rgba(22,32,36,.84); color:#fff7e6; opacity:0; transition:opacity .2s, transform .25s; }
+#toggles > button:hover::before, #toggles > button:focus-visible::before { opacity:1; transform:translate(-50%, 0); }
+#toggles > button:first-child::before { left:0; transform:translate(0, 4px); }       /* the first tooltip must not leave the screen */
+#toggles > button:first-child:hover::before { transform:none; }
+@media (pointer:coarse){ #toggles > button { width:37px; height:38px; } #toggles hr { margin:0 2px; } #toggles > button::before { display:none; } }   /* eight buttons still fit 390 px */
 /* "tap to start" hint as a pulsing ring instead of a text suffix */
-body.musicPending #musicBtn::after { content:''; position:absolute; inset:-2px; border-radius:50%; box-shadow:0 0 0 2px #c8743a; animation:pendingPulse 1.6s ease-out infinite; }
-@keyframes pendingPulse { from { opacity:1; transform:scale(1); } to { opacity:0; transform:scale(1.5); } }
+body.musicPending #musicBtn::after { content:''; position:absolute; inset:1px; border-radius:50%; box-shadow:0 0 0 1.5px var(--gold); animation:pendingPulse 2s ease-out infinite; }
+@keyframes pendingPulse { from { opacity:.9; transform:scale(.9); } to { opacity:0; transform:scale(1.5); } }
 /* wordmark: quiet until hovered */
 #sig { position:fixed; right:16px; bottom:16px; z-index:5; text-decoration:none; font:600 12px/1 ui-rounded, system-ui; letter-spacing:.06em;
   color:rgba(255,255,255,.72); text-shadow:0 1px 6px rgba(0,0,0,.35); transition:color .3s, opacity .6s; }

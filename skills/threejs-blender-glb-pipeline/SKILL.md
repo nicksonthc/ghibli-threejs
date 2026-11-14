@@ -98,13 +98,32 @@ index. For instancing, bake each node transform into the geometry
   apply it *after* `export()` saved the GLB, then re-render. The GLB stays texture-free.
 
 ### Compression
-`npx @gltf-transform/cli draco in.glb out.glb` +
-`loader.setDRACOLoader(new DRACOLoader().setDecoderPath('<three CDN>/examples/jsm/libs/draco/gltf/'))`.
-Four heavy models went 13.97 → 2.17 MB, visually identical. **Prefer Draco over meshopt when
-shaders read object-space `position` (vLocal):** meshopt quantises into a normalised range
-wrapped in a node transform, so every vLocal-driven pattern changes scale. Re-run the Draco
-step after any Blender re-export. Version the URL (`?v=…`) when topology/UVs change so
-browsers drop stale copies.
+Generators write plain GLBs; one script compresses them in place and is run after **every**
+Blender export:
+```bash
+CLI="npx --yes @gltf-transform/cli@4.5.1"                # a pinned version
+$CLI webp  in.glb tmp.glb --lossless true --effort 100   # only if the GLB embeds images
+$CLI draco tmp.glb out.glb --quantize-color 12
+```
+Web side: `loader.setDRACOLoader(new DRACOLoader().setDecoderPath('<three CDN>/examples/jsm/libs/draco/gltf/'))`,
+and call `draco.preload()` so the decoder downloads alongside the models.
+- Lossless WebP keeps the pixels bit-identical (~45 % smaller than PNG), so hand-painted
+  albedos are untouched. Draco alone took four heavy models 13.97 → 2.17 MB; with the WebP
+  step a textured bridge went 1.97 → 0.16 MB. Visually identical.
+- `--quantize-color 12`: Draco's default 8 bits bands dark vertex colours.
+- **Prefer Draco over meshopt when shaders read object-space `position` (vLocal):** meshopt
+  quantises into a normalised range wrapped in a node transform, so every vLocal-driven
+  pattern changes scale. Draco decodes back to floats in model space.
+- Make the script safe to re-run: read the GLB's JSON chunk and skip files that already list
+  `KHR_draco_mesh_compression`. Under `set -o pipefail`, detecting that with `… | grep -q`
+  reports false (grep closes the pipe early and the writer dies of SIGPIPE).
+- A rigged character goes through `optimize --compress draco --texture-compress webp
+  --texture-size 1024 --simplify false --join false --instance false` instead.
+- Compressed files no longer open in simple tools: a script that reads accessors straight
+  from `bufferViews`, or a glTF library without a Draco decoder registered, fails on them.
+  Run every parse-the-GLB check below on the plain export, before compressing. Blender's
+  own importer reads Draco + WebP GLBs.
+- Version the URL (`?v=…`) when topology/UVs change so browsers drop stale copies.
 
 ### Asset quality pass
 > Rate every object in the scene from six perspectives (silhouette, form, material, life,

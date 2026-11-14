@@ -73,6 +73,7 @@ k-means per **triangle** (so a card never straddles two clusters), seeded, 10 it
 - Inject the toon helper after `lights_physical_pars_fragment`, **never** into a shared noise block that depth materials and custom ShaderMaterials also include (they have no `PhysicalMaterial` type → compile error).
 - `onBeforeCompile` sees unexpanded `#include`s — that's why `lights_fragment_begin` must be inlined from `THREE.ShaderChunk` before the `replaceAll`.
 - In `onBeforeCompile`, inject helper GLSL *before* any code that calls it.
+- Flecks and bark grain read object-space `position` (`vLocal`). Compress GLBs with Draco, not meshopt: meshopt's quantisation moves `position` into a normalised range under a node transform.
 - Opt out materials that need their clearcoat path intact (wet fish) and keep grass on plain Lambert-ish shading: uniform blade normals band into one flat tone under a toon ramp.
 - Over-dark foliage shadows ruin the look; keep ambient/hemisphere strong and warm and use the fill term.
 - Leaf cards need `alphaTest` (~0.5), not `transparent: true` (sorting glitches).

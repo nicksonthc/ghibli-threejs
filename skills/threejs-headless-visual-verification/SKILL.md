@@ -41,7 +41,9 @@ Playwright (`npm i playwright`), Chrome installed.
    '--enable-gpu', '--ignore-gpu-blocklist'] })` (macOS: metal; Linux: try `--use-angle=gl`
    or `swiftshader` as a slow fallback).
 3. `goto(url + '?v=' + Date.now(), { waitUntil:'commit' })` — the default `load` wait times
-   out on CDN fonts; `npx serve` redirects `/index.html` → `/`.
+   out on CDN fonts. `npx serve` redirects `/index.html` → `/` **and drops the query string**:
+   `/index.html?lang=zh&silent` arrives as `/` with every flag gone, and the page quietly tests
+   as its default. Navigate to `/?flags` and assert `location.search` once.
 4. `waitForSelector('#loading.ready')`, press a key/tap to enter if there is a gate.
 5. In **one** evaluate: `renderer.setAnimationLoop(null)`, set camera/state, call
    `frame(t0 + i*50)` N times (a timestamp is required — without it the canvas renders
@@ -62,6 +64,35 @@ Playwright (`npm i playwright`), Chrome installed.
   process. Never reuse their tab or server.
 - To point the camera far from the orbit target, disable OrbitControls and clear its
   min/max distance and polar limits first — `controls.update()` silently pulls the camera in.
+
+### The HUD is not in the canvas
+- `canvas.toDataURL` holds only the WebGL frame. To check the DOM overlay (dock, badges,
+  captions, popovers) use `page.screenshot`, leave the animation loop **running** and wait in
+  wall-clock time (`waitForTimeout`), since CSS transitions do not follow a stepped clock. On
+  real Chrome with the GPU flags above this returned correct frames of a heavy scene, canvas
+  included, at ~15 fps headless.
+- Shoot the overlay at desktop **and** phone size (`viewport 390×844, deviceScaleFactor 2,
+  hasTouch, isMobile`), by day and by night, with each popover open, and in every language.
+- Drive state through the debug handle (`setNight(true)`, `startTour()`, `button.click()`)
+  and wait for the transition; paste several PNGs into one contact sheet to review them at once.
+
+### Before / after on one machine
+- Put the previous build beside the new one: `git show HEAD:index.html > old/index.html`,
+  symlink the asset folders into `old/`, serve it on a second port, and **interleave** runs
+  (old, new, old, new). Headless frame times swing by ±30 % with whatever else the machine is
+  doing; single runs prove nothing.
+- Measure with a rAF loop of ~500 frame deltas (mean / p50 / p95) plus
+  `renderer.info.programs.length`, and launch with `--disable-frame-rate-limit
+  --disable-gpu-vsync` so both builds are not simply pinned to the refresh rate.
+
+### Trackpad pinch
+A macOS pinch is a `wheel` event with `ctrlKey:true`. Dispatch a batch of them on the canvas in
+every camera mode and assert the lens was not zoomed and the limits held:
+```js
+for (const dy of [-40,-40,-40,-40,60,60,60,60,60,60])
+  c.dispatchEvent(new WheelEvent('wheel', { bubbles:true, cancelable:true, ctrlKey:true, clientX:700, clientY:450, deltaY:dy }))
+// expect camera.zoom === 1, fov unchanged, minDistance ≤ distance(camera, target) ≤ maxDistance
+```
 
 ### Critic-agent score loop (iterate until it plateaus)
 > Capture fixed views of every object in `{{landmark}}` (exterior orbit poses + interior
@@ -102,7 +133,8 @@ awk '/<script type="module">/{f=1;next}/<\/script>/{f=0}f' index.html > /tmp/m.m
   Check `document.visibilityState` and that the time uniform advances. The headless loop
   sidesteps this entirely.
 - **Blank reads:** a WebGL canvas without `preserveDrawingBuffer` reads back blank after the
-  frame; `toDataURL` must run in the same task as the frames. `page.screenshot` came back blank.
+  frame; `toDataURL` must run in the same task as the frames. `page.screenshot` came back blank
+  when the loop had been stopped; with the loop running it captures canvas and DOM together.
 - **Stale page:** static servers cache `index.html` — navigate with `?v=N`.
 - **Shader compile at load** blocks the main thread for seconds; evaluates time out. Wait ~15 s
   before probing. Keep one evaluate under ~30 s of frame work or CDP times out.
@@ -140,4 +172,4 @@ checked where they exist.
 ## Related skills
 threejs-webgl-performance-profiling · threejs-camera-guided-tour · threejs-object-interaction ·
 threejs-cinematic-loading-screen · threejs-ghibli-night-mode · threejs-blender-glb-pipeline ·
-threejs-floating-island-landmark · threejs-first-person-bvh-walk
+threejs-floating-island-landmark · threejs-first-person-bvh-walk · threejs-dreamy-glass-hud

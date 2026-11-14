@@ -44,6 +44,9 @@ export const GRASS_SHADER = {
   normal:`normal = normalize(mix(normal, normalize((viewMatrix*vec4(0., 1., 0., 0.)).xyz), ${GRASS.skyNormal.toFixed(2)}));`,
 }
 
+// MEADOW_LAYER: grass (and foreground flowers) on their own layer. Enable it on the main camera and the sun's shadow
+// camera; on weaker tiers disable it on the water's mirror camera so the reflection doesn't draw the meadow again.
+export const MEADOW_LAYER = 2
 export function buildGrass(scene, { count, rand, terrainHeight, excluded, fbm, patch, center = [1, -1] }){
   const mat = patch(new THREE.MeshStandardMaterial({ vertexColors:true, side:THREE.DoubleSide, roughness:.72 }), GRASS_SHADER)
   const geo = bladeGeometry(), items = []
@@ -69,7 +72,7 @@ export function buildGrass(scene, { count, rand, terrainHeight, excluded, fbm, p
   for (const list of cells.values()){
     const im = new THREE.InstancedMesh(geo, mat, list.length)
     list.forEach(([m, col], i) => { im.setMatrixAt(i, m); im.setColorAt(i, col) })
-    im.receiveShadow = true; im.layers.set(1); im.computeBoundingSphere(); im.boundingSphere.radius += .4
+    im.receiveShadow = true; im.layers.set(MEADOW_LAYER); im.computeBoundingSphere(); im.boundingSphere.radius += .4
     scene.add(im)
   }
 }

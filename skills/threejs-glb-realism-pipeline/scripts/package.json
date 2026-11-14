@@ -5,6 +5,8 @@
   "dependencies": {
     "@gltf-transform/core": "^4.1.0",
     "@gltf-transform/extensions": "^4.1.0",
+    "draco3dgltf": "^1.5.7",
+    "meshoptimizer": "^0.22.0",
     "playwright": "^1.48.0"
   }
 }

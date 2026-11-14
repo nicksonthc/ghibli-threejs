@@ -71,9 +71,14 @@ position/angle). Vanilla; in R3F run `stepHeroes` from `useFrame` and keep the D
   the world.
 
 ### Full-view HUD dock (`references/hud-dock.css`)
-- Icon-only buttons with the label in `data-label` + `aria-label`; tooltip via
-  `::before { content: attr(data-label) }`. A "tap to start" suffix becomes a pulsing ring on `::after`.
-- Dock at ~.6 opacity on a translucent blurred pill; full opacity on `:hover` / `:focus-within`.
+- Icon-only buttons: an inline SVG (`stroke:currentColor`) plus an empty `<i>`, with the label in `data-label` +
+  `aria-label`; tooltip via `::before { content: attr(data-label) }`. A "tap to start" suffix becomes a pulsing
+  ring on `::after`.
+- **On** is a gold icon with a small glowing dot under it, not a filled disc: with three toggles lit by default,
+  filled discs were the loudest thing on screen. Group related toggles with thin `<hr>` separators.
+- Dock at ~.86 opacity on a frosted pill; brighter on `:hover` / `:focus-within`.
+- Colours come from shared glass tokens (`--glass`, `--text`, `--gold` …) so the dock, the markers and every other
+  pill change together at night — see threejs-dreamy-glass-hud for the tokens and the rest of the HUD's behaviour.
 - Hide HUD and wordmark with body classes (`body.loading`, `body.reading`, `body.touring`).
 
 ## Pitfalls
@@ -85,6 +90,11 @@ position/angle). Vanilla; in R3F run `stepHeroes` from `useFrame` and keep the D
   (a HUD fade transition was lost this way). Use `/* … */`.
 - Toggling classes every frame makes badges flicker; only on state change.
 - Keyboard shortcuts must ignore modifier keys and typing in `input`/`textarea`.
+- Glyph characters as icons (☀ ☾ ♪ ⚙) render from whatever font the OS has; two looked identical. Use inline SVG.
+- Style the dock's own buttons with `#toggles > button`. A popover placed inside the dock (so it can anchor to it)
+  otherwise inherits the round 36 px shape and a tooltip on each of its rows.
+- An icon that changes with state must replace the SVG's `innerHTML`, not the button's `textContent`, or the
+  button's other children (the "on" dot) are deleted.
 
 ## Verify
 
@@ -96,4 +106,5 @@ position/angle). Vanilla; in R3F run `stepHeroes` from `useFrame` and keep the D
 ## Related skills
 
 threejs-boat-buoyancy-steering (follow camera, lane loop) · threejs-camera-guided-tour ·
-threejs-object-interaction · threejs-cinematic-loading-screen · threejs-open-world-streaming
+threejs-object-interaction · threejs-cinematic-loading-screen · threejs-open-world-streaming ·
+threejs-dreamy-glass-hud (glass tokens, night-aware HUD, whispers, auto-hide)
