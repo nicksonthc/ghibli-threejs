@@ -1,0 +1,61 @@
+# ghibli-threejs
+
+> 31 agent skills (Agent Skills format: SKILL.md + references/) for building a hand-painted, Ghibli-style 3D world in three.js / WebGL: realistic river and lake water, underwater view, boat buoyancy and wake, waterfall, painterly sky and clouds, toon shading, procedural vegetation, day cycle, night mode, lanterns, rain and thunderstorms, koi, fur, butterflies, camera tours, glass HUD, first-person walking, open-world streaming, and a headless Blender to GLB asset pipeline. Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and other Agent Skills clients. MIT licensed.
+
+Every skill was mined from one real ~8,000-line three.js (r186) scene, built iteratively with Claude Code; each keeps the numbers that worked and the pitfalls that cost an iteration. Live scene: https://riverbook.tanhoochuan.my/
+
+Install all skills as a Claude Code plugin: `/plugin marketplace add nicksonthc/ghibli-threejs` then `/plugin install ghibli-threejs@ghibli-threejs`. Any agent: `npx skills add nicksonthc/ghibli-threejs`. Or copy a folder from `skills/` into `.claude/skills/` or `.agents/skills/`.
+
+## Water
+
+- [threejs-webgl-realistic-water](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webgl-realistic-water/SKILL.md): Depth-aware refraction, Beer–Lambert absorption, planar reflection, shadowed sun glints, mipmapped ripple normals, caustics, pebble riverbed
+- [threejs-webgl-underwater-effect](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webgl-underwater-effect/SKILL.md): Diving below the surface: Snell's window, total internal reflection, light shafts, bubbles, underwater grade, and an over-under lens (half above / half below the waterline)
+- [threejs-boat-buoyancy-steering](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-boat-buoyancy-steering/SKILL.md): Gerstner waves shared by GPU and CPU, buoyant boat, smooth drifting lane, click-to-steer with autopilot, chase camera
+- [threejs-webgl-wake-simulation](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webgl-wake-simulation/SKILL.md): Kelvin wake — analytic, then a GPU iWave height-field simulation with foam and bow wave
+- [threejs-webgl-waterfall-effect](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webgl-waterfall-effect/SKILL.md): Waterfall off a real cliff lip into a carved plunge basin: layered sheets, spray, rainbow, mist
+
+## Look: sky, foliage, materials, post
+
+- [threejs-ghibli-sky-clouds](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-ghibli-sky-clouds/SKILL.md): Painterly sky dome, horizon haze, soft sun halo, instanced hand-painted cumulus
+- [threejs-ghibli-toon-shading](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-ghibli-toon-shading/SKILL.md): Banded toon light without banded shadows, warm shadow fill, puff normals, backlit SSS, wind with synced shadows
+- [threejs-procedural-vegetation](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-procedural-vegetation/SKILL.md): Crafted trees, bamboo, shrubs, meadow grass, wildflowers, reeds, lilies, sakura petals, rice paddies — instanced
+- [threejs-stylized-rock-material](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-stylized-rock-material/SKILL.md): River-worn granite: soft facets, moss in vertex alpha, live wet line, grain and bump
+- [threejs-postprocessing-anime-grade](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-postprocessing-anime-grade/SKILL.md): GTAO → bloom → grade → OutputPass → SMAA chain and the anime colour grade
+
+## Time, weather, night
+
+- [threejs-day-cycle-lighting](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-day-cycle-lighting/SKILL.md): Sunrise-to-sunset sun sweep driving every sun-aware shader; a sun that follows the lens
+- [threejs-ghibli-night-mode](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-ghibli-night-mode/SKILL.md): Cross-faded night: painted moon, stars, Milky Way, shooting stars, moonlit water, cool grade
+- [threejs-night-lights-lanterns](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-night-lights-lanterns/SKILL.md): Floating paper lanterns with text, fireflies, oil lamps, swinging boat lantern, cheap point lights
+- [threejs-webgl-rain-effect](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webgl-rain-effect/SKILL.md): Clear / rain / thunderstorm from one wetness value: GPU rain, rings, lightning, thunder, wet materials
+
+## Creatures & characters
+
+- [threejs-fish-school-boids](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-fish-school-boids/SKILL.md): Koi: shader-painted varieties, vertex swimming with matching shadows, calm boids, bioluminescence
+- [threejs-shell-fur-rendering](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-shell-fur-rendering/SKILL.md): Instanced shell fur grown on a GLB body, LOD by distance
+- [threejs-skeletonless-character-animation](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-skeletonless-character-animation/SKILL.md): Blinks, glances, head turns, a leaf in the wind — all in vertex shaders, no skeleton
+- [threejs-gpu-butterflies](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-gpu-butterflies/SKILL.md): Butterflies over a meadow as one instanced draw call flown in the vertex shader: home flowers, wandering loops, resting, procedural wings; no per-frame CPU work
+
+## Interaction, camera, UX
+
+- [threejs-object-interaction](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-object-interaction/SKILL.md): Hover ring, click-vs-drag, one-shot cinematic, a book that writes itself and flips real pages
+- [threejs-camera-guided-tour](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-camera-guided-tour/SKILL.md): Hands-free camera journey on a time-parametrised Catmull-Rom path, day into night
+- [threejs-hud-objective-markers](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-hud-objective-markers/SKILL.md): Game-style off-screen markers, fly-to arcs, minimal icon-dock HUD
+- [threejs-dreamy-glass-hud](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-dreamy-glass-hud/SKILL.md): One frosted-glass HUD that cross-fades from pearl to indigo with the scene's night, SVG icon dock, glass popover, handwritten first-visit hints, auto-hide when still, tap sparkles, tour letterbox
+- [threejs-first-person-bvh-walk](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-first-person-bvh-walk/SKILL.md): Float a character onto a landmark and walk it in first person: WASD + pointer lock, touch stick, lift between floors, lamp-lit interiors, and a three-mesh-bvh capsule that never gets stuck, proven by a headless flood-fill + soak test
+- [threejs-cinematic-loading-screen](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-cinematic-loading-screen/SKILL.md): CSS dawn loading gate, captured still that fades into the live scene, shader warm-up
+- [threejs-webaudio-generative-soundtrack](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webaudio-generative-soundtrack/SKILL.md): An original waltz synthesised live with Web Audio, plus river and birdsong ambience
+
+## World & pipeline
+
+- [threejs-open-world-streaming](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-open-world-streaming/SKILL.md): A 600 m river world: water SDF, chunked terrain, tree pools, landmarks, distance culling
+- [threejs-blender-glb-pipeline](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-blender-glb-pipeline/SKILL.md): Reference image → scene: asset contract, headless Blender agents, GLB export gotchas, Draco
+- [threejs-floating-island-landmark](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-floating-island-landmark/SKILL.md): A floating sky-castle island: a headless-Blender rock cone, castle, domes and waterfalls, dressed by a material-name → procedural-shader table (matte ashlar stone, verdigris, bronze, strata rock), far haze instead of fog, slow spin and bob, glowing at night
+- [threejs-glb-realism-pipeline](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-glb-realism-pipeline/SKILL.md): Existing GLB / Blender scene → realistic WebGL: real-world scale, bevels, PBR textures, baked lightmaps, HDRI + AgX viewer, and a screenshot-scored critique loop
+- [threejs-webgl-performance-profiling](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-webgl-performance-profiling/SKILL.md): Honest GPU timing, pass budgets, compile hitches, culling, LOD
+- [threejs-headless-visual-verification](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-headless-visual-verification/SKILL.md): Playwright + GPU capture of WebGL frames, shot lists, and the traps that give stale frames
+
+## Optional
+
+- [README](https://github.com/nicksonthc/ghibli-threejs/blob/main/README.md): install options per agent, showcase clips, FAQ, Chinese descriptions
+- [Live scene](https://riverbook.tanhoochuan.my/): the Ghibli river scene these skills came from
