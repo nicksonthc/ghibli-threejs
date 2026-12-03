@@ -2,6 +2,14 @@
 
 [![Ghibli Threejs on AI Agents Listing](https://aiagentslisting.com/ghibli-threejs/badge.svg?claim=14550f711b005609d7b45ffee3d59462)](https://aiagentslisting.com/mcp/ghibli-threejs)
 
+**ghibli-threejs is a set of 31 open-source agent skills that teach AI coding agents
+(Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode) to build a
+hand-painted, Ghibli-inspired 3D world in three.js and WebGL**: realistic water shaders,
+anime toon shading, painterly skies, day–night and weather, koi and butterflies, camera
+tours, a glass HUD, first-person walking, open-world streaming and a headless Blender →
+GLB pipeline. Each skill is a `SKILL.md` that keeps the numbers that worked and the
+pitfalls that cost an iteration in a real ~8,000-line scene. MIT licensed.
+
 > ## 🌿 A note from the author
 >
 > **While building my Ghibli river 3D project, I spent days iterating on it, one improvement
@@ -158,6 +166,64 @@ to my river") or use a skill's **paste-ready prompt** with its `{{slots}}` fille
 | [threejs-webgl-performance-profiling](skills/threejs-webgl-performance-profiling) | Honest GPU timing, pass budgets, compile hitches, culling, LOD | 准确的 GPU 计时、渲染通道预算、编译卡顿、剔除、LOD |
 | [threejs-headless-visual-verification](skills/threejs-headless-visual-verification) | Playwright + GPU capture of WebGL frames, shot lists, and the traps that give stale frames | 用 Playwright + GPU 截取 WebGL 画面、镜头清单，以及导致过期帧的陷阱 |
 
+## FAQ
+
+**How do I make realistic water in three.js?**
+Start with [threejs-webgl-realistic-water](skills/threejs-webgl-realistic-water): depth-aware
+refraction, Beer–Lambert absorption, planar reflection with Fresnel, sun glints and caustics
+for a river, lake or pond. Add [underwater](skills/threejs-webgl-underwater-effect),
+[a Kelvin wake](skills/threejs-webgl-wake-simulation) or
+[a waterfall](skills/threejs-webgl-waterfall-effect) on top.
+
+**How do I get a Ghibli / anime look in three.js?**
+Four skills together: [toon shading](skills/threejs-ghibli-toon-shading) patched onto
+`MeshStandardMaterial`, a [painterly sky and clouds](skills/threejs-ghibli-sky-clouds),
+[storybook vegetation](skills/threejs-procedural-vegetation) and the
+[anime post-processing grade](skills/threejs-postprocessing-anime-grade).
+
+**How do I add a day–night cycle and a night sky?**
+[threejs-day-cycle-lighting](skills/threejs-day-cycle-lighting) drives the sun from one
+writer; [threejs-ghibli-night-mode](skills/threejs-ghibli-night-mode) cross-fades to a moon,
+stars and moonlit water; [threejs-night-lights-lanterns](skills/threejs-night-lights-lanterns)
+adds lanterns and fireflies.
+
+**How do I add rain or a thunderstorm in WebGL?**
+[threejs-webgl-rain-effect](skills/threejs-webgl-rain-effect): GPU rain, rings on the water,
+lightning, thunder and wet materials, all from one wetness value.
+
+**How do I make a boat float on waves in three.js?**
+[threejs-boat-buoyancy-steering](skills/threejs-boat-buoyancy-steering): Gerstner waves from
+one table shared by the vertex shader and a CPU `waveHeight()`, so the hull rides the water
+you see.
+
+**How do I turn a reference image or a Blender scene into a GLB for three.js?**
+[threejs-blender-glb-pipeline](skills/threejs-blender-glb-pipeline) for new assets from
+images with headless Blender; [threejs-glb-realism-pipeline](skills/threejs-glb-realism-pipeline)
+to make an existing GLB look photoreal.
+
+**How do I build a large open world in three.js and keep it fast?**
+[threejs-open-world-streaming](skills/threejs-open-world-streaming) (one height and one
+signed-distance function, chunked terrain, pooled trees, culling) and
+[threejs-webgl-performance-profiling](skills/threejs-webgl-performance-profiling) (honest GPU
+timing, pass budgets, compile hitches).
+
+**How can an AI agent check its own three.js output?**
+[threejs-headless-visual-verification](skills/threejs-headless-visual-verification): headless
+Playwright on real Chrome with the GPU on, deterministic frame stepping, and screenshots the
+agent reads back.
+
+**Do the skills work with React Three Fiber?**
+The excerpts are vanilla three.js (r186, `WebGLRenderer` + `EffectComposer`). The techniques
+are materials, shaders and instancing, so they port into R3F inside `useMemo` / `useFrame`.
+
+**Which AI agents can use them?**
+Any agent that reads the [Agent Skills](https://agentskills.io/) format: Claude Code (also as
+a plugin), Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Windsurf and others. See
+[Install](#install).
+
+**Is this affiliated with Studio Ghibli?**
+No. "Ghibli-style" describes an aesthetic; see [Credits & disclaimer](#credits--disclaimer).
+
 ## Conventions
 
 - Skill names are `threejs-<area>-<feature>` in kebab-case; the folder name equals the
@@ -166,6 +232,9 @@ to my river") or use a skill's **paste-ready prompt** with its `{{slots}}` fille
   reference image …).
 - `references/` holds trimmed code excerpts from the original scene. They show the
   technique; adapt uniform names and scene coupling to your project.
+- [`llms.txt`](llms.txt) is a plain-text index of every skill for LLMs and agent tools.
+  Regenerate it with `python3 scripts/gen-llms-txt.py .` whenever a skill is added or the
+  tables above change.
 
 ## Credits & disclaimer
 

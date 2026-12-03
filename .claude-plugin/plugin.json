@@ -1,10 +1,34 @@
 {
   "name": "ghibli-threejs",
-  "description": "Battle-tested three.js / WebGL skills for building a hand-painted, Ghibli-style 3D world: realistic water, toon foliage, painterly sky, night mode, weather, creatures, interaction, camera tours, a floating sky-castle island you can walk in first person, and the Blender → GLB pipeline.",
-  "version": "1.2.0",
-  "author": { "name": "nicksonthc" },
+  "description": "31 battle-tested three.js / WebGL agent skills for building a hand-painted, Ghibli-style 3D world: realistic water, toon shading, painterly sky, day–night and weather, koi and butterflies, camera tours, a glass HUD, a floating sky-castle island you can walk in first person, open-world streaming, and the Blender → GLB pipeline.",
+  "version": "1.3.0",
+  "author": {
+    "name": "nicksonthc"
+  },
   "homepage": "https://github.com/nicksonthc/ghibli-threejs",
   "repository": "https://github.com/nicksonthc/ghibli-threejs",
   "license": "MIT",
-  "keywords": ["threejs", "webgl", "glsl", "shaders", "ghibli", "blender", "realism", "first-person", "skills"]
+  "keywords": [
+    "threejs",
+    "three.js",
+    "webgl",
+    "glsl",
+    "shaders",
+    "water-shader",
+    "toon-shading",
+    "anime",
+    "ghibli",
+    "procedural-generation",
+    "react-three-fiber",
+    "blender",
+    "gltf",
+    "game-development",
+    "realism",
+    "first-person",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "skills"
+  ]
 }
