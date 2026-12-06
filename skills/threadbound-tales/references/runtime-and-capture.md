@@ -13,6 +13,8 @@ npm run serve
 
 Open `http://127.0.0.1:8000/starter/`. The server root is the parent so `/lib/` resolves. Three.js is installed locally; there is no CDN dependency. Keep node_modules and capture output outside redistributed skill archives.
 
+Opening `index.html` directly with `file://` cannot run its ES modules under normal browser security. That route shows the concept image and local-server instructions. HTTP startup errors also display recovery instructions. To verify both paths and a missing dependency, run `node scripts/check-startup.mjs` with Playwright available and the server running.
+
 In an existing build system, import the helpers and pass its installed `THREE` namespace to `createTextileKit(THREE)`. Avoid a duplicate Three.js copy. Dispose shared resources when their owning scene is destroyed.
 
 ## Absolute film time

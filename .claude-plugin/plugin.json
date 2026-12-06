@@ -1,7 +1,7 @@
 {
   "name": "ghibli-threejs",
   "description": "32 three.js / WebGL agent skills for building a hand-painted, Ghibli-style 3D world: realistic water, toon shading, painterly sky, day–night and weather, koi and butterflies, camera tours, a glass HUD, a floating sky-castle island you can walk in first person, open-world streaming, the Blender → GLB pipeline, and Threadbound Tales for cinematic felt-and-yarn stories.",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "author": {
     "name": "nicksonthc"
   },

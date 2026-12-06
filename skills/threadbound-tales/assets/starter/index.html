@@ -15,7 +15,11 @@
     button{font:inherit;background:#f3dfba;color:#233e3c;border:0;border-radius:20px;padding:8px 14px;cursor:pointer}
     button:focus-visible{outline:3px solid #ffbe56;outline-offset:4px}
     output{font-variant-numeric:tabular-nums;min-width:72px;text-align:center;font-size:13px}
-    #error{position:absolute;inset:25%;padding:24px;background:#402f29;display:none}
+    #error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 40px));box-sizing:border-box;padding:28px;background:#243a37f5;border:1px solid #e4c99555;border-radius:16px;display:none;box-shadow:0 15px 70px #10232177;line-height:1.5}
+    #error h2{margin:0 0 12px;font-size:24px;font-weight:400}
+    #error pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#182925;border-radius:8px;font-size:13px}
+    #error a{color:#ffe3a4}
+    body.file-preview{background:linear-gradient(#17302b77,#17302b88),url('../threadbound-dawn-concept.png') center/cover}
     body.capture header,body.capture nav{display:none}
   </style>
   <script type="importmap">
@@ -30,6 +34,32 @@
     <output id="time" aria-label="Playback time">0.0 / 18s</output>
   </nav>
   <div id="error" role="alert"></div>
-  <script type="module" src="./scene.mjs"></script>
+  <script>
+    function showStartupHelp(title, explanation) {
+      const panel = document.querySelector('#error');
+      const heading = document.createElement('h2');
+      const message = document.createElement('p');
+      const command = document.createElement('pre');
+      const link = document.createElement('a');
+      heading.textContent = title;
+      message.textContent = explanation;
+      command.textContent = 'From this skill’s assets/starter folder:\n\nnpm install --ignore-scripts\nnpm run serve';
+      link.href = 'http://127.0.0.1:8000/starter/';
+      link.textContent = 'Open the local preview';
+      panel.replaceChildren(heading, message, command, link);
+      panel.style.display = 'block';
+      document.querySelector('nav').hidden = true;
+    }
+    if (location.protocol === 'file:') {
+      document.body.classList.add('file-preview');
+      showStartupHelp('Open with a local HTTP server',
+        'The 3D scene uses JavaScript modules, which browsers block when this file is opened directly. Start the local server, then use the preview link below.');
+    } else {
+      import('./scene.mjs').catch(error => {
+        showStartupHelp('The scene could not start',
+          'Check the local dependency installation and try again. ' + error.message);
+      });
+    }
+  </script>
 </body>
 </html>
