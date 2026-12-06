@@ -2,13 +2,14 @@
 
 [![Ghibli Threejs on AI Agents Listing](https://aiagentslisting.com/ghibli-threejs/badge.svg?claim=14550f711b005609d7b45ffee3d59462)](https://aiagentslisting.com/mcp/ghibli-threejs)
 
-**ghibli-threejs is a set of 31 open-source agent skills that teach AI coding agents
+**ghibli-threejs is a set of 32 open-source agent skills that teach AI coding agents
 (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode) to build a
 hand-painted, Ghibli-inspired 3D world in three.js and WebGL**: realistic water shaders,
 anime toon shading, painterly skies, day–night and weather, koi and butterflies, camera
 tours, a glass HUD, first-person walking, open-world streaming and a headless Blender →
 GLB pipeline. Each skill is a `SKILL.md` that keeps the numbers that worked and the
-pitfalls that cost an iteration in a real ~8,000-line scene. MIT licensed.
+pitfalls that cost an iteration in a real ~8,000-line scene. Threadbound Tales adds
+cinematic storytelling in a handmade textile world. MIT licensed.
 
 > ## 🌿 A note from the author
 >
@@ -38,10 +39,11 @@ realistic river water, toon-shaded foliage, painterly skies, a moonlit night, we
 swimming creatures, cinematic interaction, guided camera tours, and the headless-Blender →
 GLB asset pipeline behind them.
 
-Every skill was mined from one real project, a ~8,000-line single-file three.js scene
+The core rendering skills were mined from one real project, a ~8,000-line single-file three.js scene
 (r186, WebGLRenderer + EffectComposer) built iteratively with Claude Code. Each one keeps
 the **numbers that worked** and the **pitfalls that each cost a full iteration**, so you
-don't have to rediscover them.
+don't have to rediscover them. Threadbound Tales combines selected techniques with
+original felt-and-yarn construction, story direction, and a procedural starter.
 
 The skills follow the [Agent Skills](https://agentskills.io/) format
 (`skills/<name>/SKILL.md` + optional `references/` code excerpts). Claude Code, Codex,
@@ -110,6 +112,24 @@ skill is not discovered. Then ask for an effect ("add realistic water with refra
 to my river") or use a skill's **paste-ready prompt** with its `{{slots}}` filled in.
 
 ## Skills
+
+### Storytelling & visual worlds
+| Skill | What it gives you | 中文说明 |
+|---|---|---|
+| [threadbound-tales](skills/threadbound-tales) | Cinematic textile stories: felt characters, embroidered landscapes, yarn transformations, story and shot direction, reusable Three.js helpers, an 18-second procedural material study, and nine bundled technical guides | 织物世界叙事：毛毡角色、刺绣风景、毛线变形、故事与分镜指导、Three.js 工具、18 秒程序化材质示例，以及九套技术参考 |
+
+Threadbound Tales has its own visual language: padded cloth, structural seams, short felt
+fibres, and thread-driven changes that carry the story. Its technical references are bundled
+at a pinned revision, so copying the whole skill folder preserves the material.
+
+![Threadbound Tales concept: a felt fox stitches the dawn](skills/threadbound-tales/assets/threadbound-dawn-concept.png)
+
+*AI-generated art direction for “The Fox Who Stitched the Dawn.” The included starter is a
+simpler material and motion study; this image is its visual target.*
+
+Example prompt: **Use `threadbound-tales` to create “The Fox Who Stitched the Dawn” as a
+cinematic Three.js story.** Select this skill in the interactive installer, or copy
+`skills/threadbound-tales/` into your agent's skills directory.
 
 ### Water
 | Skill | What it gives you | 中文说明 |
@@ -226,8 +246,9 @@ No. "Ghibli-style" describes an aesthetic; see [Credits & disclaimer](#credits--
 
 ## Conventions
 
-- Skill names are `threejs-<area>-<feature>` in kebab-case; the folder name equals the
-  `name:` in the frontmatter.
+- Rendering skill names use `threejs-<area>-<feature>`; self-contained visual storytelling
+  skills can use a descriptive name such as `threadbound-tales`. Names are kebab-case,
+  and the folder name equals the `name:` in the frontmatter.
 - `{{double braces}}` in prompts are slots for your own scene (entry file, character,
   reference image …).
 - `references/` holds trimmed code excerpts from the original scene. They show the

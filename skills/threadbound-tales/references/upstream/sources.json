@@ -1,0 +1,156 @@
+{
+  "repository": "https://github.com/nicksonthc/ghibli-threejs",
+  "commit": "a4ef3ef8e84670a34cf40b923a9983e8927dc371",
+  "files": [
+    {
+      "path": "LICENSE",
+      "gitBlobSha": "32c93ff2cdb868af7375a206754932a4774a1969",
+      "bytes": 1067,
+      "bundledAs": "references/upstream/LICENSE"
+    },
+    {
+      "path": "skills/threejs-camera-guided-tour/SKILL.md",
+      "gitBlobSha": "2ea91c60c7e20c4c81b39e21ac17ba0400514d79",
+      "bytes": 9086,
+      "bundledAs": "references/upstream/threejs-camera-guided-tour/guide.md"
+    },
+    {
+      "path": "skills/threejs-camera-guided-tour/references/tour-path.js",
+      "gitBlobSha": "da664c43bdaae859f20cd28638ed302eb1d72e58",
+      "bytes": 7774,
+      "bundledAs": "references/upstream/threejs-camera-guided-tour/references/tour-path.js"
+    },
+    {
+      "path": "skills/threejs-day-cycle-lighting/SKILL.md",
+      "gitBlobSha": "a0eaa39aed758920a5e231aa2c489853dcdfca76",
+      "bytes": 6298,
+      "bundledAs": "references/upstream/threejs-day-cycle-lighting/guide.md"
+    },
+    {
+      "path": "skills/threejs-day-cycle-lighting/references/day-cycle.js",
+      "gitBlobSha": "d5807a60a898d21e943c10fb7570e4a27831a499",
+      "bytes": 4192,
+      "bundledAs": "references/upstream/threejs-day-cycle-lighting/references/day-cycle.js"
+    },
+    {
+      "path": "skills/threejs-ghibli-sky-clouds/SKILL.md",
+      "gitBlobSha": "caa9e2ffa22a1d4ea219de0d1e5224c63ebbeaa0",
+      "bytes": 8310,
+      "bundledAs": "references/upstream/threejs-ghibli-sky-clouds/guide.md"
+    },
+    {
+      "path": "skills/threejs-ghibli-sky-clouds/references/cloud-puffs.js",
+      "gitBlobSha": "36b046f92971bf6fda9b7aee3264a29da9aa26bc",
+      "bytes": 6210,
+      "bundledAs": "references/upstream/threejs-ghibli-sky-clouds/references/cloud-puffs.js"
+    },
+    {
+      "path": "skills/threejs-ghibli-sky-clouds/references/sky-dome.glsl",
+      "gitBlobSha": "6fb09b94f573e0493ebf435bddc3276634a5e84d",
+      "bytes": 2349,
+      "bundledAs": "references/upstream/threejs-ghibli-sky-clouds/references/sky-dome.glsl"
+    },
+    {
+      "path": "skills/threejs-headless-visual-verification/SKILL.md",
+      "gitBlobSha": "78a2fb0d65360e479ea323955071600399a71b9f",
+      "bytes": 11930,
+      "bundledAs": "references/upstream/threejs-headless-visual-verification/guide.md"
+    },
+    {
+      "path": "skills/threejs-headless-visual-verification/references/capture.cjs",
+      "gitBlobSha": "00b044397452a04a62a4c37f6f2f7107d0b1cea3",
+      "bytes": 3694,
+      "bundledAs": "references/upstream/threejs-headless-visual-verification/references/capture.cjs"
+    },
+    {
+      "path": "skills/threejs-headless-visual-verification/references/ev.cjs",
+      "gitBlobSha": "81a56875450e3136780148e16a21e2b3bfc84843",
+      "bytes": 1110,
+      "bundledAs": "references/upstream/threejs-headless-visual-verification/references/ev.cjs"
+    },
+    {
+      "path": "skills/threejs-postprocessing-anime-grade/SKILL.md",
+      "gitBlobSha": "488052be2d78254662f4801564ad6565fcbf2513",
+      "bytes": 7135,
+      "bundledAs": "references/upstream/threejs-postprocessing-anime-grade/guide.md"
+    },
+    {
+      "path": "skills/threejs-postprocessing-anime-grade/references/anime-grade.glsl",
+      "gitBlobSha": "9373355c9a5da1e7b59c351cea47d41db715c2be",
+      "bytes": 1334,
+      "bundledAs": "references/upstream/threejs-postprocessing-anime-grade/references/anime-grade.glsl"
+    },
+    {
+      "path": "skills/threejs-postprocessing-anime-grade/references/post-chain.js",
+      "gitBlobSha": "99d20bc58e0fa7bc350d4d390f13f85debd6b27f",
+      "bytes": 4810,
+      "bundledAs": "references/upstream/threejs-postprocessing-anime-grade/references/post-chain.js"
+    },
+    {
+      "path": "skills/threejs-shell-fur-rendering/SKILL.md",
+      "gitBlobSha": "c1f85bdeb5718f0dd2e3fabf0ee3835ae23292b4",
+      "bytes": 5679,
+      "bundledAs": "references/upstream/threejs-shell-fur-rendering/guide.md"
+    },
+    {
+      "path": "skills/threejs-shell-fur-rendering/references/shell-fur.js",
+      "gitBlobSha": "746df94713204939aa89b2305f1b658e11301711",
+      "bytes": 4275,
+      "bundledAs": "references/upstream/threejs-shell-fur-rendering/references/shell-fur.js"
+    },
+    {
+      "path": "skills/threejs-skeletonless-character-animation/SKILL.md",
+      "gitBlobSha": "0544c16f5fa983440230247d2023d015e44187b7",
+      "bytes": 9130,
+      "bundledAs": "references/upstream/threejs-skeletonless-character-animation/guide.md"
+    },
+    {
+      "path": "skills/threejs-skeletonless-character-animation/references/attention.js",
+      "gitBlobSha": "a0ba56eb3fcb5724f459a96363f0256889f5c5f4",
+      "bytes": 5898,
+      "bundledAs": "references/upstream/threejs-skeletonless-character-animation/references/attention.js"
+    },
+    {
+      "path": "skills/threejs-skeletonless-character-animation/references/held-leaf-wind.js",
+      "gitBlobSha": "88896ed087be45a36e06b5fc7acf5c0470fccd33",
+      "bytes": 8702,
+      "bundledAs": "references/upstream/threejs-skeletonless-character-animation/references/held-leaf-wind.js"
+    },
+    {
+      "path": "skills/threejs-skeletonless-character-animation/references/pose-shader.js",
+      "gitBlobSha": "470eb30b2440b9d1f5af6c014623ea7b5bbd109d",
+      "bytes": 6189,
+      "bundledAs": "references/upstream/threejs-skeletonless-character-animation/references/pose-shader.js"
+    },
+    {
+      "path": "skills/threejs-webaudio-generative-soundtrack/SKILL.md",
+      "gitBlobSha": "fd6933a37885067040394326ca3b42eef536c365",
+      "bytes": 6822,
+      "bundledAs": "references/upstream/threejs-webaudio-generative-soundtrack/guide.md"
+    },
+    {
+      "path": "skills/threejs-webaudio-generative-soundtrack/references/generative-waltz.js",
+      "gitBlobSha": "9e863797de866c7e65235dc7a500d3529b05d7d8",
+      "bytes": 9101,
+      "bundledAs": "references/upstream/threejs-webaudio-generative-soundtrack/references/generative-waltz.js"
+    },
+    {
+      "path": "skills/threejs-webgl-performance-profiling/SKILL.md",
+      "gitBlobSha": "092e30ab02e6c53a3057fd58afeb6f395470f8c9",
+      "bytes": 13337,
+      "bundledAs": "references/upstream/threejs-webgl-performance-profiling/guide.md"
+    },
+    {
+      "path": "skills/threejs-webgl-performance-profiling/references/gpu-timing.js",
+      "gitBlobSha": "11940c5aee798c6a9e3e8d69d0c5321470be8f99",
+      "bytes": 2135,
+      "bundledAs": "references/upstream/threejs-webgl-performance-profiling/references/gpu-timing.js"
+    },
+    {
+      "path": "skills/threejs-webgl-performance-profiling/references/profile-passes.mjs",
+      "gitBlobSha": "65729a7208f6de9f946fcb056592f8f19bc5297c",
+      "bytes": 2479,
+      "bundledAs": "references/upstream/threejs-webgl-performance-profiling/references/profile-passes.mjs"
+    }
+  ]
+}

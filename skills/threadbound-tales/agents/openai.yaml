@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threadbound Tales"
+  short_description: "Create cinematic stories in a stitched textile world"
+  default_prompt: "Use $threadbound-tales to create an original cinematic textile story with felt characters, embroidered scenery, and a meaningful thread-driven transformation."

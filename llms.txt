@@ -1,10 +1,14 @@
 # ghibli-threejs
 
-> 31 agent skills (Agent Skills format: SKILL.md + references/) for building a hand-painted, Ghibli-style 3D world in three.js / WebGL: realistic river and lake water, underwater view, boat buoyancy and wake, waterfall, painterly sky and clouds, toon shading, procedural vegetation, day cycle, night mode, lanterns, rain and thunderstorms, koi, fur, butterflies, camera tours, glass HUD, first-person walking, open-world streaming, and a headless Blender to GLB asset pipeline. Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and other Agent Skills clients. MIT licensed.
+> 32 agent skills (Agent Skills format: SKILL.md + references/) for building a hand-painted, Ghibli-style 3D world in three.js / WebGL: realistic river and lake water, underwater view, boat buoyancy and wake, waterfall, painterly sky and clouds, toon shading, procedural vegetation, day cycle, night mode, lanterns, rain and thunderstorms, koi, fur, butterflies, camera tours, glass HUD, first-person walking, open-world streaming, a headless Blender to GLB asset pipeline, and Threadbound Tales for cinematic felt-and-yarn stories. Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and other Agent Skills clients. MIT licensed.
 
-Every skill was mined from one real ~8,000-line three.js (r186) scene, built iteratively with Claude Code; each keeps the numbers that worked and the pitfalls that cost an iteration. Live scene: https://riverbook.tanhoochuan.my/
+The core rendering skills were mined from one real ~8,000-line three.js (r186) scene, built iteratively with Claude Code; each keeps the numbers that worked and the pitfalls that cost an iteration. Threadbound Tales adds original cinematic textile storytelling, reusable helpers, and bundled technical references. Live scene: https://riverbook.tanhoochuan.my/
 
 Install all skills as a Claude Code plugin: `/plugin marketplace add nicksonthc/ghibli-threejs` then `/plugin install ghibli-threejs@ghibli-threejs`. Any agent: `npx skills add nicksonthc/ghibli-threejs`. Or copy a folder from `skills/` into `.claude/skills/` or `.agents/skills/`.
+
+## Storytelling & visual worlds
+
+- [threadbound-tales](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threadbound-tales/SKILL.md): Cinematic textile stories: felt characters, embroidered landscapes, yarn transformations, story and shot direction, reusable Three.js helpers, an 18-second procedural material study, and nine bundled technical guides
 
 ## Water
 
